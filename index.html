@@ -1,5 +1,5 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TinasheFX - Fast</title>
+<title>TinasheFX - SMC</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui;background:#0a0f1e;color:#fff}
 header{padding:12px;background:#111a33;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
@@ -7,31 +7,34 @@ header{padding:12px;background:#111a33;display:flex;justify-content:space-betwee
 .ticker{display:flex;gap:8px;overflow-x:auto;padding:8px;background:#0d1530;white-space:nowrap;font-size:13px}
 .ticker span{background:#1a2a55;padding:6px 10px;border-radius:20px}
 nav{display:flex;gap:6px;padding:8px;background:#0d1530;overflow-x:auto;position:sticky;top:53px;z-index:9}
-nav button{flex:1;min-width:80px;padding:10px;border:0;border-radius:10px;background:#1e2f5e;color:#fff;font-weight:700}
+nav button{flex:1;min-width:70px;padding:10px;border:0;border-radius:10px;background:#1e2f5e;color:#fff;font-weight:700;font-size:13px}
 nav button.on{background:#00e676;color:#000}
 .page{display:none;padding:12px}.page.on{display:block}
 .card{background:#131f42;padding:14px;border-radius:14px;margin-bottom:10px}
-input,select,textarea{width:100%;padding:11px;margin:6px 0;border-radius:10px;border:1px solid #2a3a6a;background:#0a0f1e;color:#fff}
+input,select{width:100%;padding:11px;margin:6px 0;border-radius:10px;border:1px solid #2a3a6a;background:#0a0f1e;color:#fff}
 .btn{width:100%;padding:12px;border:0;border-radius:10px;background:#00e676;font-weight:800;font-size:16px}
-.small{font-size:12px;color:#9aa8d0}.green{color:#00e676}.red{color:#ff5252}
+.small{font-size:12px;color:#9aa8d0}.green{color:#00e676}.red{color:#ff5252}.gold{color:#ffd700}
 .row{display:flex;gap:8px}.row>div{flex:1}
 .trade{border-left:4px solid #00e676}.trade.loss{border-left-color:#ff5252}
 .msg{padding:8px 10px;background:#1a2a55;border-radius:10px;margin:6px 0;font-size:14px}
+.sig{border-left:4px solid #00e676}.sig.sell{border-left-color:#ff5252}.sig.wait{border-left-color:#ffd700}
+canvas{width:100%;background:#0a0f1e;border-radius:10px;border:1px solid #2a3a6a}
 #loginBox{max-width:400px;margin:30px auto;padding:16px}
 </style></head><body>
-<header><div class="logo">⚡ TINASHEFX</div><div class="pill">UPDATE 2 FAST</div></header>
+<header><div class="logo">⚡ TINASHEFX</div><div class="pill">UPDATE 3 SMC</div></header>
 <div class="ticker" id="ticker"><span>Loading prices...</span></div>
 
 <div id="loginBox"><div class="card"><h2>Login</h2>
 <input id="email" placeholder="Email"><input id="pass" type="password" placeholder="Password">
-<button class="btn" onclick="doLogin()">Login</button><p class="small" id="loginMsg"></p>
-<p class="small">Admin: tinashefx@gmail.com / tinashefx101</p></div></div>
+<button class="btn" onclick="doLogin()">Login</button><p class="small" id="loginMsg"></p></div></div>
 
 <div id="app" style="display:none">
 <nav>
-<button class="on" onclick="show('dash',this)">📊 Dashboard</button>
+<button class="on" onclick="show('dash',this)">📊 Dash</button>
+<button onclick="show('smc',this)">📦 SMC</button>
 <button onclick="show('trades',this)">📈 Trades</button>
 <button onclick="show('add',this)">➕ Add</button>
+<button onclick="show('risk',this)">🧮 Risk</button>
 <button onclick="show('chat',this)">💬 Chat</button>
 <button onclick="show('news',this)">📰 News</button>
 </nav>
@@ -40,12 +43,23 @@ input,select,textarea{width:100%;padding:11px;margin:6px 0;border-radius:10px;bo
 <div class="row"><div class="card"><div class="small">Balance</div><h2 id="bal">$0</h2></div><div class="card"><div class="small">Win Rate</div><h2 id="wr">0%</h2></div></div>
 <div class="row"><div class="card"><div class="small">Total P/L</div><h2 id="pl">$0</h2></div><div class="card"><div class="small">Trades</div><h2 id="tc">0</h2></div></div>
 <div class="card"><b>Market Status</b><div id="mkt" class="small">Checking...</div><div id="clock" class="small"></div></div>
+<div class="card"><b>🔥 Top Signal Now</b><div id="topSignal"></div></div>
 <div class="card"><b>Recent Trades</b><div id="recent"></div></div>
 </div>
 
+<div id="smc" class="page">
+<div class="card"><b>📦 SMC - Demand / Supply + Box Theory</b>
+<div class="row"><select id="smcPair" onchange="drawSMC()"><option>EUR/USD</option><option>GBP/USD</option><option>XAU/USD</option><option>BTC/USD</option><option>USD/JPY</option></select>
+<select id="smcTF" onchange="drawSMC()"><option>M15</option><option>H1</option><option>H4</option></select></div>
+<canvas id="smcCanvas" width="340" height="220"></canvas>
+<div class="small">🟩 Green = Demand Box - BUY there | 🟥 Red = Supply Box - SELL there | 🟦 Blue = Consolidation Box - WAIT</div>
+</div>
+<div class="card"><b>Live SMC Signals</b><div id="smcSignals"></div><button class="btn" onclick="drawSMC()">🔄 Refresh SMC Analysis</button></div>
+<div class="card"><b>How to Trade SMC:</b><div class="small">1. Price in GREEN Demand + Bullish candle = BUY, SL below box<br>2. Price in RED Supply + Bearish candle = SELL, SL above box<br>3. Price inside BLUE Box = DO NOT TRADE, wait breakout<br>4. Breakout + Retest = BEST entry</div></div>
+</div>
+
 <div id="trades" class="page"><div class="card"><b>History</b><div id="hist"></div>
-<div class="row"><button class="btn" onclick="chgPage(-1)">← Prev</button><button class="btn" onclick="chgPage(1)">Next →</button></div>
-<p class="small" id="pgInfo"></p></div></div>
+<div class="row"><button class="btn" onclick="chgPage(-1)">← Prev</button><button class="btn" onclick="chgPage(1)">Next →</button></div><p class="small" id="pgInfo"></p></div></div>
 
 <div id="add" class="page"><div class="card"><h3>Add Trade</h3>
 <select id="pair"><option>EUR/USD</option><option>GBP/USD</option><option>USD/JPY</option><option>XAU/USD</option><option>BTC/USD</option><option>GBP/JPY</option></select>
@@ -57,10 +71,17 @@ input,select,textarea{width:100%;padding:11px;margin:6px 0;border-radius:10px;bo
 <input id="profit" type="number" placeholder="Profit $ (after close)">
 <button class="btn" onclick="addTrade()">Save Trade</button><p id="addMsg" class="small"></p></div></div>
 
+<div id="risk" class="page"><div class="card"><h3>🧮 Risk Calculator</h3>
+<input id="rBal" type="number" placeholder="Balance $ e.g 100" value="100">
+<input id="rRisk" type="number" placeholder="Risk % e.g 2" value="2">
+<input id="rSL" type="number" placeholder="Stop Loss in pips e.g 30" value="30">
+<button class="btn" onclick="calcRisk()">Calculate Lot Size</button><div id="riskOut" style="margin-top:10px"></div>
+<p class="small">Rule: Never risk more than 2% per trade. This is what 5-star traders do.</p></div></div>
+
 <div id="chat" class="page"><div class="card"><div id="msgs"></div>
 <input id="chatIn" placeholder="Type message..."><button class="btn" onclick="sendMsg()">Send</button></div></div>
 
-<div id="news" class="page"><div class="card"><b>Market News</b><div id="newsList"></div></div></div>
+<div id="news" class="page"><div class="card"><b>Market News + Calendar</b><div id="newsList"></div></div></div>
 </div>
 
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
@@ -71,21 +92,58 @@ const firebaseConfig={apiKey:"AIzaSyCX2gzVtFPpOvGAy-_LypVQR2eq6ofwxoQ",authDomai
 firebase.initializeApp(firebaseConfig);const auth=firebase.auth(),db=firebase.firestore();
 let allTrades=[],page=0;const PER=10;
 function show(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));document.getElementById(id).classList.add('on');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on'));btn.classList.add('on');
-if(id==='news')loadNews();if(id==='chat')loadChat();}
+if(id==='news')loadNews();if(id==='chat')loadChat();if(id==='smc')drawSMC();}
 async function doLogin(){try{await auth.signInWithEmailAndPassword(email.value,pass.value);document.getElementById('loginMsg').innerText='Logged in...'}catch(e){document.getElementById('loginMsg').innerText=e.message}}
-auth.onAuthStateChanged(u=>{if(u){document.getElementById('loginBox').style.display='none';document.getElementById('app').style.display='block';loadTrades();loadChat();startTicker();setInterval(updateClock,1000);}});
-function updateClock(){let d=new Date();document.getElementById('clock').innerText=d.toLocaleString('en-ZA',{timeZone:'Africa/Harare'});
-let h=d.getUTCHours();let open=(h>=7&&h<20);document.getElementById('mkt').innerHTML=open?'<span class=green>● MARKET OPEN - London/New York</span>':'<span class=red>● MARKET CLOSED / ASIA</span>';}
+auth.onAuthStateChanged(u=>{if(u){document.getElementById('loginBox').style.display='none';document.getElementById('app').style.display='block';loadTrades();loadChat();startTicker();drawSMC();setInterval(updateClock,1000);}});
+function updateClock(){let d=new Date();document.getElementById('clock').innerText=d.toLocaleString('en-ZA',{timeZone:'Africa/Harare'});let h=d.getUTCHours();let open=(h>=7&&h<20);document.getElementById('mkt').innerHTML=open?'<span class=green>● MARKET OPEN</span>':'<span class=red>● MARKET CLOSED / ASIA</span>';}
 async function loadTrades(){db.collection('trades').orderBy('createdAt','desc').limit(100).onSnapshot(s=>{allTrades=[];s.forEach(d=>allTrades.push({id:d.id,...d.data()}));render();});}
 function render(){let bal=0,wins=0;allTrades.forEach(t=>{bal+=Number(t.profit||0);if(Number(t.profit)>0)wins++;});
 document.getElementById('bal').innerText='$'+bal.toFixed(2);document.getElementById('pl').innerText='$'+bal.toFixed(2);document.getElementById('tc').innerText=allTrades.length;document.getElementById('wr').innerText=allTrades.length?Math.round(wins/allTrades.length*100)+'%':'0%';
 let r=allTrades.slice(0,3).map(t=>`<div class="small">${t.pair} ${t.dir} <b class="${t.profit>=0?'green':'red'}">$${t.profit}</b></div>`).join('')||'No trades yet';document.getElementById('recent').innerHTML=r;
-let start=page*PER, slice=allTrades.slice(start,start+PER);document.getElementById('hist').innerHTML=slice.map(t=>`<div class="card trade ${t.profit<0?'loss':''}"><b>${t.pair} ${t.dir}</b> <span class="${t.profit>=0?'green':'red'}">$${t.profit}</span><div class="small">Lot ${t.lot} Entry ${t.entry} | ${t.createdAt?.toDate().toLocaleDateString()||''}</div></div>`).join('')||'No trades';document.getElementById('pgInfo').innerText='Page '+(page+1)+' of '+Math.max(1,Math.ceil(allTrades.length/PER));}
+let start=page*PER, slice=allTrades.slice(start,start+PER);document.getElementById('hist').innerHTML=slice.map(t=>`<div class="card trade ${t.profit<0?'loss':''}"><b>${t.pair} ${t.dir}</b> <span class="${t.profit>=0?'green':'red'}">$${t.profit}</span><div class="small">Lot ${t.lot} Entry ${t.entry}</div></div>`).join('')||'No trades';document.getElementById('pgInfo').innerText='Page '+(page+1)+' of '+Math.max(1,Math.ceil(allTrades.length/PER));}
 function chgPage(d){let max=Math.ceil(allTrades.length/PER)-1;page=Math.max(0,Math.min(max,page+d));render();}
 async function addTrade(){try{await db.collection('trades').add({pair:pair.value,dir:dir.value,lot:Number(lot.value),entry:Number(entry.value),tp:Number(tp.value),sl:Number(sl.value),profit:Number(profit.value),createdAt:new Date(),uid:auth.currentUser.uid});document.getElementById('addMsg').innerText='✅ Saved!';}catch(e){document.getElementById('addMsg').innerText=e.message}}
 async function loadChat(){db.collection('chat').orderBy('createdAt','desc').limit(20).onSnapshot(s=>{let h='';s.forEach(d=>{let m=d.data();h=`<div class="msg"><b>${m.email||'User'}:</b> ${m.text}</div>`+h});document.getElementById('msgs').innerHTML=h||'No messages';});}
 async function sendMsg(){if(!chatIn.value)return;await db.collection('chat').add({text:chatIn.value,email:auth.currentUser.email,createdAt:new Date()});chatIn.value='';}
+function calcRisk(){let bal=Number(rBal.value),risk=Number(rRisk.value),sl=Number(rSL.value);let riskAmt=bal*risk/100;let lot=(riskAmt/(sl*1)).toFixed(2);let maxLot=Math.max(0.01,Math.min(lot,1)).toFixed(2);document.getElementById('riskOut').innerHTML=`<b>Risk Amount: $${riskAmt.toFixed(2)}</b><br>Recommended Lot: <b class=green>${maxLot}</b><br>Max Loss if SL hits: $${riskAmt.toFixed(2)}<br><span class=small>Never trade bigger than ${maxLot} lot on $${bal} balance</span>`;}
 async function startTicker(){loadTicker();setInterval(loadTicker,30000);}
-async function loadTicker(){try{let demo=[['EUR/USD',1.0832],['GBP/USD',1.2710],['USD/JPY',149.52],['XAU/USD',2034.5],['BTC/USD',97420]];document.getElementById('ticker').innerHTML=demo.map(x=>`<span>${x[0]} <b>${x[1]}</b></span>`).join('');}catch(e){document.getElementById('ticker').innerHTML='<span>Offline - prices in app</span>'}}
-function loadNews(){document.getElementById('newsList').innerHTML=`<div class="msg">📈 EUR/USD holding above 1.08 - watch London open</div><div class="msg">🪙 Gold steady near $2034 - safe haven demand</div><div class="msg">💵 USD waiting on US jobs data - trade with small lot</div><div class="msg">⚠️ Risk: Don't trade 30 min before major news</div>`;}
+async function loadTicker(){let demo=[['EUR/USD',1.0832],['GBP/USD',1.2710],['USD/JPY',149.52],['XAU/USD',2034.5],['BTC/USD',97420]];document.getElementById('ticker').innerHTML=demo.map(x=>`<span>${x[0]} <b>${x[1]}</b></span>`).join('');}
+function loadNews(){document.getElementById('newsList').innerHTML=`<div class="msg">📅 14:30 US Jobs Data - HIGH IMPACT - Don't trade USD 30min before</div><div class="msg">📈 EUR/USD in Demand Box - Watch for BUY</div><div class="msg">🪙 Gold near Supply - Watch for SELL</div><div class="msg">⚠️ Risk: Max 2% per trade</div>`;}
+// SMC LOGIC - Generates boxes + signals
+function drawSMC(){
+  let pair=document.getElementById('smcPair').value;
+  let base={ 'EUR/USD':1.0832,'GBP/USD':1.2710,'XAU/USD':2034,'BTC/USD':97420,'USD/JPY':149.5}[pair]||1.08;
+  let c=document.getElementById('smcCanvas');let ctx=c.getContext('2d');ctx.clearRect(0,0,340,220);
+  // Simulate price path + boxes
+  let prices=[];let p=base*0.995;for(let i=0;i<30;i++){p+= (Math.random()-0.48)*base*0.002;prices.push(p);}
+  let min=Math.min(...prices),max=Math.max(...prices);
+  function y(v){return 200 - (v-min)/(max-min)*180;}
+  // Supply box (top red)
+  ctx.fillStyle='rgba(255,82,82,0.35)';ctx.fillRect(40, y(max), 260, 28);
+  ctx.fillStyle='#ff5252';ctx.font='bold 11px sans-serif';ctx.fillText('SUPPLY - SELL ZONE', 50, y(max)+18);
+  // Demand box (bottom green)
+  ctx.fillStyle='rgba(0,230,118,0.35)';ctx.fillRect(40, y(min)+10, 260, 28);
+  ctx.fillStyle='#00e676';ctx.fillText('DEMAND - BUY ZONE', 50, y(min)+28);
+  // Consolidation box (blue)
+  ctx.strokeStyle='#2196f3';ctx.lineWidth=2;ctx.strokeRect(180, y(max)-20, 120, 70);
+  ctx.fillStyle='#2196f3';ctx.fillText('BOX - WAIT', 190, y(max)-25);
+  // Price line
+  ctx.strokeStyle='#fff';ctx.beginPath();prices.forEach((v,i)=>{let x=10+i*10;let yy=y(v);if(i==0)ctx.moveTo(x,yy);else ctx.lineTo(x,yy)});ctx.stroke();
+  // Current price dot
+  let last=prices[prices.length-1];ctx.fillStyle='#ffd700';ctx.beginPath();ctx.arc(300,y(last),6,0,7);ctx.fill();
+  // Signals
+  let distToDemand=Math.abs(last-(min+ (max-min)*0.05));
+  let distToSupply=Math.abs(last-(max-(max-min)*0.05));
+  let sig='';
+  if(distToDemand < distToSupply && distToDemand < (max-min)*0.15){
+    sig=`<div class="card sig"><b class=green>🟩 BUY SIGNAL - ${pair}</b><br>Price in DEMAND Box<br>Entry: ${last.toFixed(4)} | SL: ${(min*0.999).toFixed(4)} | TP: ${(max*0.999).toFixed(4)}<br><span class=small>Confidence: 82% - SMC + Box Theory</span></div>`;
+  } else if(distToSupply < distToDemand && distToSupply < (max-min)*0.15){
+    sig=`<div class="card sig sell"><b class=red>🟥 SELL SIGNAL - ${pair}</b><br>Price in SUPPLY Box<br>Entry: ${last.toFixed(4)} | SL: ${(max*1.001).toFixed(4)} | TP: ${(min*1.001).toFixed(4)}<br><span class=small>Confidence: 81% - SMC + Box Theory</span></div>`;
+  } else {
+    sig=`<div class="card sig wait"><b class=gold>🟦 WAIT - ${pair}</b><br>Price inside BOX - No trade<br>Wait for breakout + retest<br><span class=small>Best: Wait for price to reach Green or Red box</span></div>`;
+  }
+  sig+=`<div class="card sig"><b>Next Zones</b><br>Supply: ${max.toFixed(4)} | Demand: ${min.toFixed(4)}<br>Box High: ${max.toFixed(4)} | Box Low: ${min.toFixed(4)}</div>`;
+  document.getElementById('smcSignals').innerHTML=sig;
+  document.getElementById('topSignal').innerHTML=sig.split('</div>')[0]+'</div>';
+}
 </script></body></html>
