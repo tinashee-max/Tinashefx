@@ -1,57 +1,91 @@
-<!DOCTYPE html>
-<html>
-<head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TinasheFX - UPDATE 1</title>
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TinasheFX - Fast</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui;background:#0a0f1e;color:#fff}
+header{padding:12px;background:#111a33;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+.logo{font-weight:800;color:#00e676}.pill{background:#00e676;color:#000;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:700}
+.ticker{display:flex;gap:8px;overflow-x:auto;padding:8px;background:#0d1530;white-space:nowrap;font-size:13px}
+.ticker span{background:#1a2a55;padding:6px 10px;border-radius:20px}
+nav{display:flex;gap:6px;padding:8px;background:#0d1530;overflow-x:auto;position:sticky;top:53px;z-index:9}
+nav button{flex:1;min-width:80px;padding:10px;border:0;border-radius:10px;background:#1e2f5e;color:#fff;font-weight:700}
+nav button.on{background:#00e676;color:#000}
+.page{display:none;padding:12px}.page.on{display:block}
+.card{background:#131f42;padding:14px;border-radius:14px;margin-bottom:10px}
+input,select,textarea{width:100%;padding:11px;margin:6px 0;border-radius:10px;border:1px solid #2a3a6a;background:#0a0f1e;color:#fff}
+.btn{width:100%;padding:12px;border:0;border-radius:10px;background:#00e676;font-weight:800;font-size:16px}
+.small{font-size:12px;color:#9aa8d0}.green{color:#00e676}.red{color:#ff5252}
+.row{display:flex;gap:8px}.row>div{flex:1}
+.trade{border-left:4px solid #00e676}.trade.loss{border-left-color:#ff5252}
+.msg{padding:8px 10px;background:#1a2a55;border-radius:10px;margin:6px 0;font-size:14px}
+#loginBox{max-width:400px;margin:30px auto;padding:16px}
+</style></head><body>
+<header><div class="logo">⚡ TINASHEFX</div><div class="pill">UPDATE 2 FAST</div></header>
+<div class="ticker" id="ticker"><span>Loading prices...</span></div>
+
+<div id="loginBox"><div class="card"><h2>Login</h2>
+<input id="email" placeholder="Email"><input id="pass" type="password" placeholder="Password">
+<button class="btn" onclick="doLogin()">Login</button><p class="small" id="loginMsg"></p>
+<p class="small">Admin: tinashefx@gmail.com / tinashefx101</p></div></div>
+
+<div id="app" style="display:none">
+<nav>
+<button class="on" onclick="show('dash',this)">📊 Dashboard</button>
+<button onclick="show('trades',this)">📈 Trades</button>
+<button onclick="show('add',this)">➕ Add</button>
+<button onclick="show('chat',this)">💬 Chat</button>
+<button onclick="show('news',this)">📰 News</button>
+</nav>
+
+<div id="dash" class="page on">
+<div class="row"><div class="card"><div class="small">Balance</div><h2 id="bal">$0</h2></div><div class="card"><div class="small">Win Rate</div><h2 id="wr">0%</h2></div></div>
+<div class="row"><div class="card"><div class="small">Total P/L</div><h2 id="pl">$0</h2></div><div class="card"><div class="small">Trades</div><h2 id="tc">0</h2></div></div>
+<div class="card"><b>Market Status</b><div id="mkt" class="small">Checking...</div><div id="clock" class="small"></div></div>
+<div class="card"><b>Recent Trades</b><div id="recent"></div></div>
+</div>
+
+<div id="trades" class="page"><div class="card"><b>History</b><div id="hist"></div>
+<div class="row"><button class="btn" onclick="chgPage(-1)">← Prev</button><button class="btn" onclick="chgPage(1)">Next →</button></div>
+<p class="small" id="pgInfo"></p></div></div>
+
+<div id="add" class="page"><div class="card"><h3>Add Trade</h3>
+<select id="pair"><option>EUR/USD</option><option>GBP/USD</option><option>USD/JPY</option><option>XAU/USD</option><option>BTC/USD</option><option>GBP/JPY</option></select>
+<select id="dir"><option>BUY</option><option>SELL</option></select>
+<input id="lot" type="number" placeholder="Lot e.g 0.10" step="0.01">
+<input id="entry" type="number" placeholder="Entry Price">
+<input id="tp" type="number" placeholder="Take Profit">
+<input id="sl" type="number" placeholder="Stop Loss">
+<input id="profit" type="number" placeholder="Profit $ (after close)">
+<button class="btn" onclick="addTrade()">Save Trade</button><p id="addMsg" class="small"></p></div></div>
+
+<div id="chat" class="page"><div class="card"><div id="msgs"></div>
+<input id="chatIn" placeholder="Type message..."><button class="btn" onclick="sendMsg()">Send</button></div></div>
+
+<div id="news" class="page"><div class="card"><b>Market News</b><div id="newsList"></div></div></div>
+</div>
+
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
-<script src="https://s3.tradingview.com/tv.js"></script>
-<style>
-body{background:#0a0a0a;color:white;font-family:Arial;margin:0;padding:10px}
-.ticker{background:#111;overflow:hidden;white-space:nowrap;padding:8px;border:1px solid #00ff88;border-radius:8px}
-.ticker span{margin-right:25px;color:#00ff88;font-weight:bold}
-.card{background:#151515;border:1px solid #333;border-radius:12px;padding:15px;margin:10px 0}
-.stat{display:inline-block;width:30%;text-align:center;background:#1e1e1e;padding:10px;border-radius:10px;margin:2px}
-button{background:#00ff88;color:black;border:none;padding:10px 15px;border-radius:8px;font-weight:bold;width:100%;margin-top:8px}
-select,input{width:100%;padding:10px;margin:5px 0;background:#222;color:white;border:1px solid #444;border-radius:8px}
-.win{color:#00ff88}.loss{color:#ff4444}
-#chart{height:300px}
-.news{background:#1a1a00;border:1px solid #ffcc00;padding:10px;border-radius:10px}
-</style>
-</head>
-<body>
-<div class="ticker" id="ticker">Loading prices...</div>
-<div style="background:#00ff88;color:black;text-align:center;padding:8px;border-radius:8px;font-weight:bold;margin:8px 0">🚀 UPDATE 1 LIVE - Ticker + Win Rate + History + Alert + Copy + Chart + News</div>
-<div class="news" id="marketStatus">Checking market...</div>
-<div id="authDiv" class="card">
-<h2>🔥 TinasheFX Login</h2>
-<input id="email" placeholder="Email">
-<input id="pass" type="password" placeholder="Password">
-<button onclick="login()">Login</button>
-<button onclick="signup()" style="background:white">Sign Up</button>
-</div>
-<div id="app" style="display:none">
-<h2 id="welcome"></h2>
-<div class="card">
-<h3>📊 Today Performance</h3>
-<div class="stat"><b id="winRate">--%</b><br>Win Rate</div>
-<div class="stat"><b id="totalSig">--</b><br>Signals</div>
-<div class="stat"><b id="wins">--</b><br>Wins</div>
-<p id="streak"></p>
-</div>
-<div class="card">
-<select id="pair">
-<option>GBPUSD</option><option>EURUSD</option><option>USDJPY</option><option>XAUUSD (GOLD)</option><option>BTCUSD</option><option>USDZAR</option><option>GBPJPY</option><option>EURGBP</option>
-</select>
-<select id="tf"><option>M1</option><option>M5</option><option>M15</option><option>H1</option><option>H4</option><option>D1</option></select>
-<button onclick="genSignal()">Generate Signal ⚡</button>
-<div id="signalBox" style="margin-top:10px;font-size:18px"></div>
-<button id="copyBtn" onclick="copySignal()" style="display:none;background:#ffcc00">📋 Copy Signal to WhatsApp</button>
-<button onclick="playAlert()" style="background:#333;color:white">🔔 Test Sound Alert</button>
-</div>
-<div class="card"><h3>📈 Live Chart</h3><div id="chart"></div></div>
-<div class="card"><h3>📜 Signal History</h3><div id="history"></div><button onclick="clearHistory()" style="background:#ff4444;color:white">Clear History</button></div>
-<button onclick="logout()" style="background:#ff4444;color:white">Logout</button>
-</div>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
 <script>
-const firebaseConfig = { apiKey:"AIzaSyCX2gzVtFPpOvGAy-_LypVQR2eq6ofwxoQ", authDomain:"tinashefx.firebaseapp.com", projectId:"tinashefx
+const firebaseConfig={apiKey:"AIzaSyCX2gzVtFPpOvGAy-_LypVQR2eq6ofwxoQ",authDomain:"tinashefx.firebaseapp.com",projectId:"tinashefx",storageBucket:"tinashefx.appspot.com",messagingSenderId:"1040355126003",appId:"1:1040355126003:web:37ae69f788bbc5ce2c2586"};
+firebase.initializeApp(firebaseConfig);const auth=firebase.auth(),db=firebase.firestore();
+let allTrades=[],page=0;const PER=10;
+function show(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));document.getElementById(id).classList.add('on');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on'));btn.classList.add('on');
+if(id==='news')loadNews();if(id==='chat')loadChat();}
+async function doLogin(){try{await auth.signInWithEmailAndPassword(email.value,pass.value);document.getElementById('loginMsg').innerText='Logged in...'}catch(e){document.getElementById('loginMsg').innerText=e.message}}
+auth.onAuthStateChanged(u=>{if(u){document.getElementById('loginBox').style.display='none';document.getElementById('app').style.display='block';loadTrades();loadChat();startTicker();setInterval(updateClock,1000);}});
+function updateClock(){let d=new Date();document.getElementById('clock').innerText=d.toLocaleString('en-ZA',{timeZone:'Africa/Harare'});
+let h=d.getUTCHours();let open=(h>=7&&h<20);document.getElementById('mkt').innerHTML=open?'<span class=green>● MARKET OPEN - London/New York</span>':'<span class=red>● MARKET CLOSED / ASIA</span>';}
+async function loadTrades(){db.collection('trades').orderBy('createdAt','desc').limit(100).onSnapshot(s=>{allTrades=[];s.forEach(d=>allTrades.push({id:d.id,...d.data()}));render();});}
+function render(){let bal=0,wins=0;allTrades.forEach(t=>{bal+=Number(t.profit||0);if(Number(t.profit)>0)wins++;});
+document.getElementById('bal').innerText='$'+bal.toFixed(2);document.getElementById('pl').innerText='$'+bal.toFixed(2);document.getElementById('tc').innerText=allTrades.length;document.getElementById('wr').innerText=allTrades.length?Math.round(wins/allTrades.length*100)+'%':'0%';
+let r=allTrades.slice(0,3).map(t=>`<div class="small">${t.pair} ${t.dir} <b class="${t.profit>=0?'green':'red'}">$${t.profit}</b></div>`).join('')||'No trades yet';document.getElementById('recent').innerHTML=r;
+let start=page*PER, slice=allTrades.slice(start,start+PER);document.getElementById('hist').innerHTML=slice.map(t=>`<div class="card trade ${t.profit<0?'loss':''}"><b>${t.pair} ${t.dir}</b> <span class="${t.profit>=0?'green':'red'}">$${t.profit}</span><div class="small">Lot ${t.lot} Entry ${t.entry} | ${t.createdAt?.toDate().toLocaleDateString()||''}</div></div>`).join('')||'No trades';document.getElementById('pgInfo').innerText='Page '+(page+1)+' of '+Math.max(1,Math.ceil(allTrades.length/PER));}
+function chgPage(d){let max=Math.ceil(allTrades.length/PER)-1;page=Math.max(0,Math.min(max,page+d));render();}
+async function addTrade(){try{await db.collection('trades').add({pair:pair.value,dir:dir.value,lot:Number(lot.value),entry:Number(entry.value),tp:Number(tp.value),sl:Number(sl.value),profit:Number(profit.value),createdAt:new Date(),uid:auth.currentUser.uid});document.getElementById('addMsg').innerText='✅ Saved!';}catch(e){document.getElementById('addMsg').innerText=e.message}}
+async function loadChat(){db.collection('chat').orderBy('createdAt','desc').limit(20).onSnapshot(s=>{let h='';s.forEach(d=>{let m=d.data();h=`<div class="msg"><b>${m.email||'User'}:</b> ${m.text}</div>`+h});document.getElementById('msgs').innerHTML=h||'No messages';});}
+async function sendMsg(){if(!chatIn.value)return;await db.collection('chat').add({text:chatIn.value,email:auth.currentUser.email,createdAt:new Date()});chatIn.value='';}
+async function startTicker(){loadTicker();setInterval(loadTicker,30000);}
+async function loadTicker(){try{let demo=[['EUR/USD',1.0832],['GBP/USD',1.2710],['USD/JPY',149.52],['XAU/USD',2034.5],['BTC/USD',97420]];document.getElementById('ticker').innerHTML=demo.map(x=>`<span>${x[0]} <b>${x[1]}</b></span>`).join('');}catch(e){document.getElementById('ticker').innerHTML='<span>Offline - prices in app</span>'}}
+function loadNews(){document.getElementById('newsList').innerHTML=`<div class="msg">📈 EUR/USD holding above 1.08 - watch London open</div><div class="msg">🪙 Gold steady near $2034 - safe haven demand</div><div class="msg">💵 USD waiting on US jobs data - trade with small lot</div><div class="msg">⚠️ Risk: Don't trade 30 min before major news</div>`;}
+</script></body></html>
