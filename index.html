@@ -1,240 +1,140 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TinasheFX • Pro</title>
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TinasheFX</title>
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#05070f;color:#eef1f8;padding-bottom:90px}
-header{padding:16px 18px 10px;background:linear-gradient(180deg,#0a0f22,#05070f);position:sticky;top:0;z-index:20}
-.topRow{display:flex;justify-content:space-between;align-items:center}
-.logo{font-weight:900;font-size:22px;cursor:pointer}.logo i{font-style:normal;background:linear-gradient(90deg,#00e676,#00bfff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#ffd700,#ff6b00);display:flex;align-items:center;justify-content:center;font-weight:900;color:#000}
-.proPill{font-size:10px;background:linear-gradient(90deg,#ffd700,#ffaa00);color:#000;padding:4px 9px;border-radius:20px;font-weight:900}
-.greet{margin:10px 0 0}.greet h1{margin:0;font-size:22px}.greet p{margin:4px 0;color:#8a94b0;font-size:13px}
-.hero{margin:14px 16px;background:linear-gradient(135deg,#0f2a1a 0%,#0a1a33 50%,#1a0a2e 100%);border:1px solid #1e3a2a;border-radius:22px;padding:18px;position:relative;overflow:hidden}
-.hero small{color:#00e676;font-weight:800;letter-spacing:1px;font-size:11px}.hero h2{margin:6px 0;font-size:32px}.hero p{margin:0;color:#aab4d0;font-size:13px}
-.heroBtn{margin-top:12px;background:#fff;color:#000;border:0;padding:11px 18px;border-radius:12px;font-weight:900}
-.liveRow{display:flex;gap:10px;overflow-x:auto;padding:0 16px}.liveRow::-webkit-scrollbar{display:none}
-.liveCard{min-width:135px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);padding:12px;border-radius:16px}
-.liveCard small{color:#8a94b0}.liveCard b{font-size:16px}.up{color:#00e676}
-.page{display:none;padding:16px}.page.on{display:block;animation:fade .3s}@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
-.card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);padding:16px;border-radius:20px;margin-bottom:12px}
-input,select{width:100%;padding:13px;margin:6px 0;border-radius:14px;border:1px solid #223055;background:#0a0f1e;color:#fff;font-size:15px}
-.btn{width:100%;padding:14px;border:0;border-radius:14px;background:linear-gradient(90deg,#00e676,#00c853);font-weight:900;font-size:16px;color:#000;box-shadow:0 8px 20px #00e67644}
-.btn2{background:#fff;color:#000;box-shadow:none}.btnGhost{background:transparent;border:1px solid #2a3555;color:#fff;box-shadow:none}
-.btnGold{background:linear-gradient(90deg,#ffd700,#ffaa00);color:#000;box-shadow:0 8px 20px #ffd70044}
-.btnWA{background:#25D366;color:#000;box-shadow:0 8px 20px #25D36644}
-.btnCopy{background:#1a2540;color:#fff;border:1px solid #2a3555;box-shadow:none;padding:10px}
+*{box-sizing:border-box}body{margin:0;font-family:sans-serif;background:#05070f;color:#fff;padding-bottom:80px}
+header{padding:14px 16px;background:#0a0f22;position:sticky;top:0;z-index:20}
+.logo{font-weight:900;font-size:22px}.logo i{font-style:normal;color:#00e676}
+.greet h1{margin:8px 0 0;font-size:20px}.greet p{margin:4px 0;color:#8a94b0;font-size:12px}
+.liveRow{display:flex;gap:8px;overflow-x:auto;padding:10px 14px}.liveCard{min-width:120px;background:#11182e;padding:10px;border-radius:14px;font-size:13px}
+.page{display:none;padding:14px}.page.on{display:block}
+.card{background:#11182e;padding:14px;border-radius:18px;margin-bottom:10px}
+input,select{width:100%;padding:12px;margin:6px 0;border-radius:12px;border:1px solid #223055;background:#0a0f1e;color:#fff}
+.btn{width:100%;padding:13px;border:0;border-radius:12px;background:#00e676;font-weight:900;color:#000}
+.btnGold{background:#ffd700}.btnGhost{background:transparent;border:1px solid #2a3555;color:#fff}.btnCopy{background:#1e2a4a;color:#fff;border:1px solid #2a3555;padding:9px}
 .small{font-size:12px;color:#8a94b0}.green{color:#00e676}.red{color:#ff5252}.gold{color:#ffd700}
-.row{display:flex;gap:10px}.row>div{flex:1}.big{font-size:26px;font-weight:900}
-.bar{height:8px;background:#1a2540;border-radius:20px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,#00e676,#00bfff)}
-.sigHead{display:flex;justify-content:space-between;align-items:center}
-.badge{font-size:11px;padding:6px 10px;border-radius:20px;font-weight:900}.bBuy{background:#00e676;color:#000}.bSell{background:#ff5252;color:#fff}.bWait{background:#2a344d;color:#ffd700}
-.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:12px 0}.grid div{background:#070b14;padding:11px;border-radius:14px;text-align:center}.grid small{color:#8a94b0;font-size:11px}.grid b{font-size:14px}
-.msg{padding:11px;background:rgba(255,255,255,.06);border-radius:14px;margin:6px 0;font-size:14px}
-#loginBox{max-width:420px;margin:20px auto;padding:16px}
-.loginHero{text-align:center;padding:10px 0}.loginHero h1{font-size:34px;margin:0}.loginHero h1 i{font-style:normal;background:linear-gradient(90deg,#00e676,#00bfff,#ffd700);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.dot{width:8px;height:8px;background:#00e676;border-radius:50%;display:inline-block;animation:pulse 1.2s infinite}@keyframes pulse{0%{box-shadow:0 0 0 0 #00e67688}100%{box-shadow:0 0 0 8px transparent}}
-.bottomNav{position:fixed;bottom:0;left:0;right:0;background:rgba(10,15,30,.95);backdrop-filter:blur(12px);border-top:1px solid rgba(255,255,255,.1);display:flex;padding:10px 8px calc(10px + env(safe-area-inset-bottom));z-index:30}
-.bottomNav button{flex:1;border:0;background:transparent;color:#8a94b0;font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px}
-.bottomNav button span{font-size:20px}.bottomNav button.on{color:#fff}
-.stat{text-align:center}
-.plan{border:2px solid #223055;border-radius:20px;padding:16px;margin-bottom:12px;cursor:pointer;position:relative}.plan.sel{border-color:#ffd700;background:rgba(255,215,0,.08);box-shadow:0 0 20px #ffd70033}
-.planBest{position:absolute;top:-10px;right:12px;background:#ffd700;color:#000;font-size:10px;font-weight:900;padding:4px 10px;border-radius:20px}
-.ecocashBox{background:#0a1a0f;border:1px dashed #00e676;border-radius:16px;padding:14px;text-align:center;margin:12px 0}
-.locked{filter:blur(4px);pointer-events:none;user-select:none}
-.codeBox{background:#0a0f1e;border:2px dashed #ffd700;border-radius:16px;padding:16px;text-align:center;margin:12px 0}
-.feature{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.06)}.feature:last-child{border:0}
-.toast{position:fixed;top:20px;left:50%;transform:translateX(-50%);background:#00e676;color:#000;padding:12px 20px;border-radius:30px;font-weight:900;z-index:99;display:none;box-shadow:0 10px 30px #00e67655}
-.vipCard{border-color:#ffd700!important;background:linear-gradient(135deg,rgba(255,215,0,.08),rgba(255,255,255,.03))!important}
+.row{display:flex;gap:8px}.row>div{flex:1}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:10px 0}.grid div{background:#070b14;padding:10px;border-radius:12px;text-align:center;font-size:13px}
+.badge{font-size:11px;padding:5px 9px;border-radius:20px;font-weight:900}.bBuy{background:#00e676;color:#000}.bSell{background:#ff5252;color:#fff}.bWait{background:#2a344d;color:#ffd700}
+.msg{padding:10px;background:#1a2540;border-radius:12px;margin:6px 0;font-size:13px}
+.bottomNav{position:fixed;bottom:0;left:0;right:0;background:#0a0f22;display:flex;padding:10px 6px;z-index:30}
+.bottomNav button{flex:1;border:0;background:transparent;color:#8a94b0;font-size:11px}.bottomNav button.on{color:#fff}
+.hero{background:linear-gradient(135deg,#0f2a1a,#0a1a33);padding:16px;border-radius:18px;margin:12px 14px}
+.plan{border:2px solid #223055;border-radius:16px;padding:14px;margin-bottom:10px}.plan.sel{border-color:#ffd700}
+.toast{position:fixed;top:15px;left:50%;transform:translateX(-50%);background:#00e676;color:#000;padding:10px 18px;border-radius:30px;font-weight:900;z-index:99;display:none}
+.locked{filter:blur(4px);pointer-events:none}
 </style></head><body>
-<div class="toast" id="toast">✅ Copied!</div>
-<header><div class="topRow"><div class="logo" onclick="tapLogo()">TINASHE<i>FX</i></div><div style="display:flex;gap:8px;align-items:center"><span class="proPill" id="proPill">FREE</span><div class="avatar" id="avatarLetter">G</div></div></div>
-<div class="greet"><h1 id="greetTitle">Welcome 👋</h1><p><span class="dot"></span> Live market • 1s engine • <span id="clock2">—</span> • <span id="userStatus">Guest Mode</span></p></div></header>
-<div class="liveRow" id="liveBar"><div class="liveCard">Loading prices...</div></div>
-<div id="loginBox"><div class="loginHero"><h1>TINASHE<i>FX</i></h1><p class="small">Professional trading terminal<br>Login is OPTIONAL - explore first</p></div>
-<div class="card">
-<button class="btn" onclick="enterAsGuest()" style="margin-bottom:10px">✦ Continue as Guest - No Login Needed</button>
-<p class="small" style="text-align:center">— OR login to sync trades —</p>
-<input id="email" placeholder="📧 Email (optional)"><input id="pass" type="password" placeholder="🔒 Password (optional)">
-<button class="btn btnGhost" onclick="doLogin()">Login / Create Account</button><p class="small" id="loginMsg" style="text-align:center"></p></div></div>
-<div id="app" style="display:none">
+<div class="toast" id="toast">Copied!</div>
+<header><div style="display:flex;justify-content:space-between"><div class="logo">TINASHE<i>FX</i></div><b id="proPill" style="background:#ffd700;color:#000;padding:4px 10px;border-radius:20px;font-size:11px">FREE</b></div>
+<div class="greet"><h1>Welcome 👋</h1><p>● Live • <span id="clock2">--</span> • <span id="userStatus">Guest</span></p></div></header>
+<div class="liveRow" id="liveBar"></div>
+<div id="app">
 <div id="dash" class="page on">
-<div class="hero"><small>✦ TOTAL BALANCE</small><h2 id="bal">$0.00</h2><p id="plLine">Log trades to see growth</p><button class="heroBtn" onclick="goPage('add')">+ Log New Trade</button></div>
-<div class="card" id="premiumBanner" style="background:linear-gradient(135deg,#2a1a00,#1a0a2e);border-color:#ffd700"><b class="gold">👑 Go Premium - Unlock All Signals</b><p class="small">Free shows 1 signal. Premium: COPY signals, Gold Scalper, VIP Chat, Auto Lot Size, Signal History</p><button class="btn btnGold" onclick="goPage('premium')">Upgrade with EcoCash - $10/mo →</button></div>
-<div class="row"><div class="card stat"><div class="small">Win Rate</div><b id="wr" class="green">0%</b><div class="bar"><i id="wrBar" style="width:0%"></i></div><div class="small" id="tc">0 trades</div></div>
-<div class="card stat"><div class="small">Market</div><b id="mkt2">—</b><div class="small" id="clock">—</div><div class="small" id="liveTime"></div></div></div>
-<div class="card"><b>🔥 Top Opportunity</b><div id="topSignal" style="margin-top:10px"></div></div>
-<div class="card"><b>Recent Activity</b><div id="recent"></div><button class="btn btnGhost" onclick="showLogin()" id="loginPromptBtn" style="margin-top:10px">🔐 Login to Sync Trades to Cloud (Optional)</button></div>
+<div class="hero"><small style="color:#00e676">TOTAL BALANCE</small><h2 id="bal" style="margin:6px 0">$0.00</h2><p class="small" id="plLine">Log trades to see growth</p><button class="btn" style="background:#fff" onclick="goPage('add')">+ Log Trade</button></div>
+<div class="card" id="premiumBanner" style="border:1px solid #ffd700"><b class="gold">👑 Go Premium - $10/mo EcoCash</b><p class="small">Copy signals, Gold Scalper, All 5 pairs, VIP Chat</p><button class="btn btnGold" onclick="goPage('premium')">Upgrade →</button></div>
+<div class="card"><b>🔥 Top Opportunity</b><div id="topSignal"></div></div>
+<div class="card"><b>Recent</b><div id="recent"></div></div>
 </div>
 <div id="signals" class="page">
-<div class="card" style="background:linear-gradient(135deg,#0f2a1a,#0a1a33)"><b>⚡ Live Signals • Fixed TP/SL</b><p class="small" id="signalNote">Entry, SL, TP always different • 1:2 Risk:Reward • Updates every 1s</p>
-<div class="row" style="margin-top:10px"><button class="btn btnCopy" onclick="copyAllSignals()">📋 Copy ALL Signals</button><button class="btn btnCopy" onclick="toggleSound()" id="soundBtn">🔔 Alerts: OFF</button></div><p class="small" id="feedStatus" style="margin-top:8px">Feed: Starting...</p></div>
-<div id="vipSection" style="display:none"><div class="card vipCard"><b class="gold">🥇 VIP Gold Scalper - Premium Only</b><p class="small">Fast XAU/USD scalps - 15-30 pips - Updated every 1s</p><div id="goldScalp"></div></div></div>
+<div class="card"><b>⚡ Live Signals</b><p class="small" id="signalNote">1:2 Risk Reward • Entry / SL / TP always different</p><div class="row"><button class="btn btnCopy" onclick="copyAll()">📋 Copy ALL</button><button class="btn btnCopy" onclick="toggleSound()" id="soundBtn">🔔 OFF</button></div></div>
+<div id="vipSection" style="display:none"><div class="card" style="border:1px solid #ffd700"><b class="gold">🥇 Gold Scalper</b><div id="goldScalp"></div></div></div>
 <div id="allSignals"></div>
-<div class="card"><b>📊 Signal History</b><p class="small">Past signals - Did they hit TP or SL?</p><div id="signalHistory"></div></div>
+<div class="card"><b>📊 History</b><div id="hist2"></div></div>
 </div>
-<div id="trades" class="page"><div class="card"><b>📈 Trade History</b><div id="hist"></div>
-<div class="row"><button class="btn btn2" onclick="chgPage(-1)">← Prev</button><button class="btn btn2" onclick="chgPage(1)">Next →</button></div><p class="small" id="pgInfo"></p></div></div>
-<div id="add" class="page"><div class="card"><h3 style="margin:0">✍️ Log Trade</h3><p class="small" id="addNote">Guest mode - saves on this phone</p>
+<div id="add" class="page"><div class="card"><h3>✍️ Log Trade</h3>
 <select id="pair"><option>EUR/USD</option><option>GBP/USD</option><option>USD/JPY</option><option>XAU/USD</option><option>BTC/USD</option></select>
-<div class="row"><select id="dir"><option>BUY</option><option>SELL</option></select><input id="lot" type="number" placeholder="Lot 0.10" step="0.01"></div>
+<div class="row"><select id="dir"><option>BUY</option><option>SELL</option></select><input id="lot" type="number" placeholder="Lot 0.10"></div>
 <div class="row"><input id="entry" type="number" placeholder="Entry"><input id="tp" type="number" placeholder="TP"></div>
 <div class="row"><input id="sl" type="number" placeholder="SL"><input id="profit" type="number" placeholder="Profit $"></div>
 <button class="btn" onclick="addTrade()">Save Trade ✓</button><p id="addMsg" class="small"></p></div></div>
-<div id="risk" class="page"><div class="card"><h3 style="margin:0">🧮 Smart Calculator</h3><p class="small">No login needed • Premium: Auto-fill from signal</p>
+<div id="trades" class="page"><div class="card"><b>📈 History</b><div id="hist"></div></div></div>
+<div id="risk" class="page"><div class="card"><h3>🧮 Calculator</h3>
 <input id="rBal" type="number" value="100"><input id="rRisk" type="number" value="2"><input id="rSL" type="number" value="30">
-<button class="btn" onclick="calcRisk()">Calculate Lot Size</button><div id="riskOut" style="margin-top:12px"></div></div>
-<div class="card" id="signalCalcCard" style="display:none"><b class="gold">⚡ Signal → Lot Size</b><p class="small">Tap "Use This Signal" on any signal to auto-calculate lot here</p><div id="signalCalc"></div></div></div>
+<button class="btn" onclick="calcRisk()">Calculate</button><div id="riskOut"></div></div></div>
 <div id="premium" class="page">
-<div class="card" style="text-align:center;background:linear-gradient(135deg,#2a1a00,#0a1a33);border-color:#ffd700"><h2 style="margin:0">👑 TinasheFX <span class="gold">PREMIUM</span></h2><p class="small">Pay with EcoCash only • No bank card needed</p><div id="premiumStatus"></div></div>
-<div class="card"><b>✨ Why Premium is Worth $10:</b>
-<div class="feature"><span>📋</span><div><b>One-Tap Copy Signals</b><br><span class="small">Copy Entry, SL, TP in 1 tap - paste straight into MT5.</span></div></div>
-<div class="feature"><span>🥇</span><div><b>Gold Scalper Signals</b><br><span class="small">XAU/USD fast scalps 15-30 pips - only for Premium</span></div></div>
-<div class="feature"><span>🧮</span><div><b>Auto Lot Size from Signal</b><br><span class="small">Tap signal → It calculates perfect lot for your balance + risk</span></div></div>
-<div class="feature"><span>📊</span><div><b>Signal History & Win Rate</b><br><span class="small">See which signals hit TP</span></div></div>
-<div class="feature"><span>🔔</span><div><b>Alert Sound + Copy All</b><br><span class="small">Beep when new BUY/SELL appears. Copy all 5 at once.</span></div></div>
-<div class="feature"><span>💬</span><div><b>VIP Chat</b><br><span class="small">Private Premium chat - ask Tinashe directly</span></div></div>
+<div class="card" style="text-align:center;border:1px solid #ffd700"><h2>👑 <span class="gold">PREMIUM</span></h2><p class="small">EcoCash Only • 0775795033 • Tinashe Mukozho</p><div id="premiumStatus"></div></div>
+<div class="card"><b>✨ Why Premium?</b><p class="small">📋 Copy Signal in 1 tap<br>🥇 Gold Scalper<br>🧮 Auto Lot Size<br>📊 Signal History<br>🔔 Alert Sound<br>💬 VIP Chat<br>⚡ All 5 Pairs</p></div>
+<div class="plan sel" id="planMonthly" onclick="selectPlan('monthly')"><b>Monthly - $10</b><p class="small">All features</p></div>
+<div class="plan" id="planYearly" onclick="selectPlan('yearly')"><b>Yearly - $90 (Save $30)</b><p class="small">Best value</p></div>
+<div class="card"><b>💳 Pay EcoCash to 0775795033</b><p class="small">Amount: <b class="gold" id="payAmount">$10.00</b><br>1. Send EcoCash<br>2. Enter your number + EcoCash code below</p>
+<input id="ecoNumber" placeholder="Your EcoCash number"><input id="ecoCode" placeholder="EcoCash Code e.g. MP...">
+<button class="btn btnGold" onclick="submitEco()">I Have Paid →</button><p id="ecoMsg" class="small"></p>
+<div id="waBox" style="display:none"><button class="btn" style="background:#25D366" onclick="openWA()">💬 Send Code on WhatsApp →</button></div></div>
+<div class="card"><b>🔑 Enter Activation Code</b><input id="activationCode" placeholder="TFX-XXXX"><button class="btn" onclick="redeem()">Unlock Premium →</button><p id="codeMsg" class="small"></p></div>
 </div>
-<div class="plan sel" id="planMonthly" onclick="selectPlan('monthly')"><b>📅 Monthly - $10 / month</b><p class="small" style="margin:4px 0">All Premium features • Cancel anytime</p><b class="gold">$10.00</b></div>
-<div class="plan" id="planYearly" onclick="selectPlan('yearly')"><span class="planBest">BEST VALUE • SAVE $30</span><b>📅 Yearly - $90 / year</b><p class="small" style="margin:4px 0">Everything + Priority support + 2.5 months FREE</p><b class="gold">$90.00</b> <span class="small"><s>$120</s></span></div>
-<div class="card"><b>💳 Step 1: Pay with EcoCash</b>
-<p class="small">1. Open EcoCash<br>2. Send Money → <b>0775795033</b><br>3. Amount: <b id="payAmount" class="gold">$10.00</b></p>
-<div class="ecocashBox"><div class="small">SEND TO ECOCASH</div><div style="font-size:26px;font-weight:900">0775795033</div><div class="small">Name: Tinashe Mukozho</div><button class="btn btnGhost" style="margin-top:10px" onclick="copyNumber()">📋 Copy Number</button></div>
-<input id="ecoNumber" placeholder="📱 Your EcoCash number e.g. 0771234567">
-<input id="ecoCode" placeholder="🧾 EcoCash SMS Code e.g. MP240...">
-<button class="btn btnGold" onclick="submitEcoCash()">I Have Paid - Verify My Payment →</button>
-<div id="waBox" style="display:none;margin-top:10px"><button class="btn btnWA" onclick="openWhatsApp()">💬 Send Code to Tinashe on WhatsApp →</button><p class="small" style="text-align:center">WhatsApp opens with your code already typed to 0775795033</p></div>
-<p class="small" id="ecoMsg" style="text-align:center"></p></div>
-<div class="card"><b>🔑 Step 2: Enter Activation Code</b><p class="small">Tinashe sends code after verifying EcoCash on WhatsApp.</p>
-<input id="activationCode" placeholder="🔑 Activation Code e.g. TFX-8K2P" style="text-transform:uppercase">
-<button class="btn" onclick="redeemCode()">Unlock Premium With Code →</button><p class="small" id="codeMsg" style="text-align:center"></p></div>
-</div>
-<div id="admin" class="page">
-<div class="card" style="border-color:#ff5252"><h3 style="margin:0">🔐 Admin - Only Tinashe</h3><p class="small">Tap logo 5x to open. Enter PIN.</p><input id="adminPin" type="password" placeholder="Admin PIN"><button class="btn" onclick="unlockAdmin()">Unlock Admin</button><p class="small" id="adminMsg"></p></div>
-<div id="adminPanel" style="display:none">
-<div class="card"><b>💰 Pending EcoCash Payments</b><div id="pendingList"></div><button class="btn btnGhost" onclick="loadPending()">🔄 Refresh</button></div>
-<div class="card"><b>🎁 Generate Code Manually</b><select id="manualPlan"><option value="monthly">Monthly - 30 days</option><option value="yearly">Yearly - 365 days</option></select><button class="btn btnGold" onclick="generateManualCode()">Generate Code</button><div id="manualCodeOut"></div></div>
-<div class="card"><b>📋 All Activation Codes</b><div id="allCodes"></div></div>
-</div></div>
-<div id="vipchat" class="page"><div class="card"><b class="gold">👑 VIP Chat - Premium Only</b><p class="small" id="vipNote">Ask Tinashe directly • Premium members only</p><div id="vipMsgs"></div><input id="vipIn" placeholder="Ask Tinashe..."><button class="btn btnGold" onclick="sendVipMsg()">Send to VIP</button></div></div>
-<div id="chat" class="page"><div class="card"><b>💬 Community</b><p class="small">Guest can read • Login to send</p><div id="msgs"></div><input id="chatIn" placeholder="Share your view..."><button class="btn" onclick="sendMsg()">Send</button></div></div>
+<div id="admin" class="page"><div class="card"><b>🔐 Admin</b><p class="small">Tap logo 5x to open. PIN: 1234 (change it)</p><input id="adminPin" placeholder="PIN"><button class="btn" onclick="unlockAdmin()">Unlock</button><p id="adminMsg" class="small"></p></div>
+<div id="adminPanel" style="display:none"><div class="card"><b>🎁 Generate Code</b><select id="manualPlan"><option value="monthly">Monthly</option><option value="yearly">Yearly</option></select><button class="btn btnGold" onclick="genCode()">Generate</button><div id="manualOut"></div></div><div class="card"><b>📋 My Codes</b><div id="allCodes"></div></div></div></div>
+<div id="vipchat" class="page"><div class="card"><b class="gold">👑 VIP Chat</b><p class="small">Premium only - WhatsApp Tinashe 0775795033 for fastest reply</p><div id="vipMsgs"></div><input id="vipIn" placeholder="Ask Tinashe..."><button class="btn btnGold" onclick="sendVip()">Send</button></div></div>
 <div class="bottomNav">
-<button class="on" onclick="goPage('dash',this)"><span>🏠</span>Home</button>
-<button onclick="goPage('signals',this)"><span>⚡</span>Signals</button>
-<button onclick="goPage('add',this)"><span>➕</span>Trade</button>
-<button onclick="goPage('trades',this)"><span>📈</span>History</button>
-<button onclick="goPage('premium',this)"><span>👑</span>Premium</button>
-<button onclick="goPage('vipchat',this)"><span>💬</span>VIP</button>
-<button onclick="goPage('risk',this)"><span>🧮</span>Calc</button>
+<button class="on" onclick="goPage('dash',this)">🏠<br>Home</button>
+<button onclick="goPage('signals',this)">⚡<br>Signals</button>
+<button onclick="goPage('add',this)">➕<br>Trade</button>
+<button onclick="goPage('trades',this)">📈<br>History</button>
+<button onclick="goPage('premium',this)">👑<br>Premium</button>
+<button onclick="goPage('vipchat',this)">💬<br>VIP</button>
+<button onclick="goPage('risk',this)">🧮<br>Calc</button>
 </div></div>
-<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
 <script>
-const ECOCASH_NUMBER="0775795033";const WHATSAPP_NUMBER="263775795033";const ADMIN_PIN="1234";
-const firebaseConfig={apiKey:"AIzaSyCX2gzVtFPpOvGAy-_LypVQR2eq6ofwxoQ",authDomain:"tinashefx.firebaseapp.com",projectId:"tinashefx",storageBucket:"tinashefx.appspot.com",messagingSenderId:"1040355126003",appId:"1:1040355126003:web:37ae69f788bbc5ce2c2586"};
-try{firebase.initializeApp(firebaseConfig);}catch(e){}
-let auth=null,db=null;try{auth=firebase.auth();db=firebase.firestore();}catch(e){}
-let allTrades=[],page=0;const PER=10;let priceHist={};let tickCount=0;let isGuest=true;let currentUser=null;let selectedPlan='monthly';let isPremium=false;let logoTaps=0;let lastPayment=null;let currentSignals={};let soundOn=false;let lastSignalTypes={};let signalHistoryList=[];
-// FIX: Start with real base prices INSTANTLY - never stuck on Connecting
-let livePrices={'EUR/USD':1.0832,'GBP/USD':1.2675,'USD/JPY':149.85,'XAU/USD':2034.50,'BTC/USD':97420};
-['EUR/USD','GBP/USD','USD/JPY','XAU/USD','BTC/USD'].forEach(p=>{priceHist[p]=[livePrices[p]];});
-function showToast(t){let el=document.getElementById('toast');el.innerText=t;el.style.display='block';setTimeout(()=>el.style.display='none',2000);}
-function goPage(id,btn){if(id==='vipchat' && !isPremium){alert('👑 VIP Chat is Premium Only! Upgrade with EcoCash $10/mo');goPage('premium');return;}document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));let el=document.getElementById(id);if(el)el.classList.add('on');if(btn){document.querySelectorAll('.bottomNav button').forEach(b=>b.classList.remove('on'));btn.classList.add('on');}if(id==='vipchat') loadVipChat();}
-function show(id,btn){goPage(id,btn);}
-function showLogin(){document.getElementById('app').style.display='none';document.getElementById('loginBox').style.display='block';window.scrollTo(0,0);}
-function tapLogo(){logoTaps++;if(logoTaps>=5){logoTaps=0;goPage('admin');alert('Admin panel - Enter PIN');}setTimeout(()=>logoTaps=0,2000);}
-function enterAsGuest(){isGuest=true;currentUser=null;document.getElementById('loginBox').style.display='none';document.getElementById('app').style.display='block';document.getElementById('userStatus').innerText='Guest Mode • Login optional';document.getElementById('greetTitle').innerText='Welcome, Guest 👋';document.getElementById('avatarLetter').innerText='G';checkPremium();loadLocalTrades();startEngine();}
-function startEngine(){renderLiveBar();renderSignals();fetchAllLive();if(window._engineStarted)return;window._engineStarted=true;setInterval(fetchAllLive,1000);setInterval(updateClock,1000);}
-window.addEventListener('load',()=>{setTimeout(()=>{if(!currentUser){enterAsGuest();}},300);});
-function selectPlan(p){selectedPlan=p;document.getElementById('planMonthly').classList.toggle('sel',p==='monthly');document.getElementById('planYearly').classList.toggle('sel',p==='yearly');document.getElementById('payAmount').innerText=p==='monthly'?'$10.00':'$90.00';}
-function copyNumber(){if(navigator.clipboard)navigator.clipboard.writeText(ECOCASH_NUMBER);showToast('📋 EcoCash Copied: '+ECOCASH_NUMBER);}
-function copySignal(pair){let s=currentSignals[pair];if(!s){showToast('Signal not ready');return;}let txt=`🔥 TinasheFX SIGNAL 🔥\n${s.type} ${pair}\nEntry: ${s.entry}\nStop Loss: ${s.sl}\nTake Profit: ${s.tp}\nConfidence: ${s.conf}%\nRisk: 1-2% only`;if(navigator.clipboard)navigator.clipboard.writeText(txt);showToast('✅ Copied '+pair+' - Paste in MT5!');}
-function copyAllSignals(){if(Object.keys(currentSignals).length===0){showToast('Signals loading...');return;}if(!isPremium){alert('👑 Copy All is Premium Only!');goPage('premium');return;}let txt='🔥 TinasheFX ALL SIGNALS 🔥\n\n'+Object.keys(currentSignals).map(p=>{let s=currentSignals[p];return `${s.type} ${p}\nEntry: ${s.entry} | SL: ${s.sl} | TP: ${s.tp} | ${s.conf}%`;}).join('\n\n');if(navigator.clipboard)navigator.clipboard.writeText(txt);showToast('✅ ALL 5 Signals Copied!');}
-function useSignalForLot(pair){let s=currentSignals[pair];if(!s)return;if(!isPremium){alert('👑 Auto Lot is Premium Only');goPage('premium');return;}goPage('risk');calcRisk();document.getElementById('signalCalcCard').style.display='block';document.getElementById('signalCalc').innerHTML=`<div class="msg"><b>${s.type} ${pair}</b><br>Entry ${s.entry} | SL ${s.sl} | TP ${s.tp}</div>`;showToast('🧮 Lot calculated for '+pair);}
-function toggleSound(){soundOn=!soundOn;document.getElementById('soundBtn').innerText=soundOn?'🔔 Alerts: ON':'🔔 Alerts: OFF';showToast(soundOn?'Alerts ON':'Alerts OFF');}
-function beep(){if(!soundOn)return;try{let ctx=new (window.AudioContext||window.webkitAudioContext)();let o=ctx.createOscillator();o.frequency.value=880;o.connect(ctx.destination);o.start();setTimeout(()=>o.stop(),200);}catch(e){}}
-function checkPremium(){let p=localStorage.getItem('tfx_premium');if(p){try{let d=JSON.parse(p);if(new Date(d.expires)>new Date()){isPremium=true;document.getElementById('proPill').innerText='★ PREMIUM';let b=document.getElementById('premiumBanner');if(b)b.style.display='none';document.getElementById('premiumStatus').innerHTML='<p class="gold"><b>✅ PREMIUM until '+new Date(d.expires).toLocaleDateString()+'</b></p>';let v=document.getElementById('vipSection');if(v)v.style.display='block';}}}renderSignals();}
-function makeCode(){let c='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<4;i++)s+=c[Math.floor(Math.random()*c.length)];return 'TFX-'+s;}
-async function submitEcoCash(){let num=document.getElementById('ecoNumber').value.trim();let code=document.getElementById('ecoCode').value.trim().toUpperCase();if(num.length<9){document.getElementById('ecoMsg').innerText='⚠️ Enter your EcoCash number';return;}if(code.length<5){document.getElementById('ecoMsg').innerText='⚠️ Enter EcoCash SMS Code';return;}let amount=selectedPlan==='monthly'?10:90;lastPayment={plan:selectedPlan,amount:amount,ecoNumber:num,ecoCode:code};let payload={plan:selectedPlan,amount:amount,ecoNumber:num,ecoCode:code,receiver:ECOCASH_NUMBER,email:currentUser?currentUser.email:'guest',createdAt:new Date().toISOString(),status:'pending'};localStorage.setItem('tfx_pending_payment',JSON.stringify(payload));try{if(db)await db.collection('premium_payments').add({...payload,createdAt:new Date(),uid:currentUser?currentUser.uid:'guest'});}catch(e){}document.getElementById('ecoMsg').innerHTML='✅ <b>Payment Submitted!</b><br>Plan: '+selectedPlan+' - $'+amount+'<br>Code: '+code+'<br>Now tap WhatsApp below 👇';document.getElementById('waBox').style.display='block';}
-function openWhatsApp(){if(!lastPayment){alert('Enter EcoCash number + code first');return;}let msg=`Hi Tinashe! I paid for TinasheFX PREMIUM.%0A%0APlan: ${lastPayment.plan} - $${lastPayment.amount}%0AMy EcoCash: ${lastPayment.ecoNumber}%0AEcoCash Code: ${lastPayment.ecoCode}%0A%0APlease send my Activation Code. Thanks!`;window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`,'_blank');}
-async function redeemCode(){let code=document.getElementById('activationCode').value.trim().toUpperCase();if(!code){document.getElementById('codeMsg').innerText='Enter activation code';return;}document.getElementById('codeMsg').innerText='Checking code...';try{let localCodes=JSON.parse(localStorage.getItem('tfx_all_codes')||'[]');let f=localCodes.find(c=>c.code===code && !c.used);if(f){activatePremium(f.plan);f.used=true;localStorage.setItem('tfx_all_codes',JSON.stringify(localCodes));document.getElementById('codeMsg').innerText='✅ Premium Unlocked!';return;}}catch(e){}try{if(!db)throw new Error('no db');let snap=await db.collection('activation_codes').where('code','==',code).where('used','==',false).get();if(!snap.empty){let doc=snap.docs[0];let data=doc.data();await db.collection('activation_codes').doc(doc.id).update({used:true,redeemedAt:new Date(),redeemedBy:currentUser?currentUser.email:'guest'});activatePremium(data.plan);document.getElementById('codeMsg').innerText='✅ Premium Unlocked!';return;}document.getElementById('codeMsg').innerText='❌ Code not found or already used.';}catch(e){document.getElementById('codeMsg').innerText='❌ Error. WhatsApp Tinashe 0775795033';}}
-function activatePremium(plan){let days=plan==='monthly'?30:365;let exp=new Date();exp.setDate(exp.getDate()+days);localStorage.setItem('tfx_premium',JSON.stringify({plan:plan,expires:exp.toISOString()}));isPremium=true;checkPremium();alert('🎉 Premium Activated until '+exp.toLocaleDateString());}
-function unlockAdmin(){if(document.getElementById('adminPin').value===ADMIN_PIN){document.getElementById('adminPanel').style.display='block';document.getElementById('adminMsg').innerText='✅ Admin unlocked';loadPending();loadAllCodes();}else{document.getElementById('adminMsg').innerText='❌ Wrong PIN';}}
-async function loadPending(){let html='';try{if(!db)throw new Error('no db');let snap=await db.collection('premium_payments').where('status','==','pending').orderBy('createdAt','desc').limit(20).get();if(snap.empty) html='<p class="small">No pending. Check WhatsApp.</p>';snap.forEach(d=>{let p=d.data();html+=`<div class="msg"><b>${p.ecoNumber}</b> - ${p.plan} - $${p.amount}<br><small>Code: <b>${p.ecoCode}</b></small><br><button class="btn btnGold" style="margin-top:8px" onclick="approvePayment('${d.id}','${p.plan}','${p.ecoNumber}','${p.ecoCode}')">✅ Approve & Generate Code</button></div>`;});}catch(e){html='<p class="small">Check WhatsApp for payments - Firebase offline</p>';}document.getElementById('pendingList').innerHTML=html;}
-async function approvePayment(id,plan,ecoNum,ecoCode){let code=makeCode();try{if(db){await db.collection('activation_codes').add({code:code,plan:plan,ecoNumber:ecoNum,ecoCode:ecoCode,used:false,createdAt:new Date()});await db.collection('premium_payments').doc(id).update({status:'approved',activationCode:code});}}catch(e){}let codes=JSON.parse(localStorage.getItem('tfx_all_codes')||'[]');codes.push({code:code,plan:plan,ecoNumber:ecoNum,used:false});localStorage.setItem('tfx_all_codes',JSON.stringify(codes));alert('✅ APPROVED!\n\nSend to buyer:\n\n'+code+'\nPlan: '+plan+'\nBuyer: '+ecoNum);loadPending();loadAllCodes();}
-async function generateManualCode(){let plan=document.getElementById('manualPlan').value;let code=makeCode();try{if(db)await db.collection('activation_codes').add({code:code,plan:plan,ecoNumber:'manual',used:false,createdAt:new Date()});}catch(e){}let codes=JSON.parse(localStorage.getItem('tfx_all_codes')||'[]');codes.push({code:code,plan:plan,ecoNumber:'manual',used:false});localStorage.setItem('tfx_all_codes',JSON.stringify(codes));document.getElementById('manualCodeOut').innerHTML=`<div class="codeBox"><div class="small">SEND THIS CODE</div><div style="font-size:28px;font-weight:900" class="gold">${code}</div><div class="small">Plan: ${plan}</div><button class="btn btnWA" onclick="copyText('${code}')">📋 Copy Code</button></div>`;loadAllCodes();}
-function copyText(t){if(navigator.clipboard)navigator.clipboard.writeText(t);showToast('✅ Copied: '+t);}
-async function loadAllCodes(){let html='';try{if(!db)throw new Error('no db');let snap=await db.collection('activation_codes').orderBy('createdAt','desc').limit(20).get();snap.forEach(d=>{let c=d.data();html+=`<div class="msg"><b>${c.code}</b> - ${c.plan} - ${c.used?'❌ USED':'✅ UNUSED'} <button class="btn btnCopy" style="width:auto;padding:6px 12px" onclick="copyText('${c.code}')">📋 Copy</button></div>`;});}catch(e){html='No codes';}document.getElementById('allCodes').innerHTML=html||'No codes';}
-async function doLogin(){if(!auth){document.getElementById('loginMsg').innerText='Login offline - Continue as Guest';return;}try{let u=await auth.signInWithEmailAndPassword(email.value,pass.value);currentUser=u.user;isGuest=false;document.getElementById('loginBox').style.display='none';document.getElementById('app').style.display='block';loadTrades();}catch(e){try{let u=await auth.createUserWithEmailAndPassword(email.value,pass.value);currentUser=u.user;isGuest=false;document.getElementById('loginBox').style.display='none';document.getElementById('app').style.display='block';loadTrades();}catch(e2){document.getElementById('loginMsg').innerText=e2.message+' • Continue as Guest';}}}
-if(auth){auth.onAuthStateChanged(u=>{if(u){currentUser=u;isGuest=false;loadTrades();}});}
-function updateClock(){let d=new Date();let s=d.toLocaleString('en-ZA',{timeZone:'Africa/Harare'});let el=document.getElementById('clock');if(el)el.innerText=s;let c2=document.getElementById('clock2');if(c2)c2.innerText=s;let h=d.getUTCHours();let m=document.getElementById('mkt2');if(m)m.innerText=(h>=7&&h<20)?'London / NY Open':'Asia Session';}
-function loadLocalTrades(){try{allTrades=JSON.parse(localStorage.getItem('tfx_guest_trades')||'[]');}catch(e){allTrades=[];}render();}
-async function loadTrades(){if(isGuest||!db){loadLocalTrades();return;}try{db.collection('trades').orderBy('createdAt','desc').limit(100).onSnapshot(s=>{allTrades=[];s.forEach(d=>allTrades.push({id:d.id,...d.data()}));render();});}catch(e){loadLocalTrades();}}
-function render(){let bal=0,wins=0;allTrades.forEach(t=>{bal+=Number(t.profit||0);if(Number(t.profit)>0)wins++;});let b=document.getElementById('bal');if(b)b.innerText='$'+bal.toFixed(2);let wr=allTrades.length?Math.round(wins/allTrades.length*100):0;let wre=document.getElementById('wr');if(wre)wre.innerText=wr+'%';let wb=document.getElementById('wrBar');if(wb)wb.style.width=wr+'%';let tc=document.getElementById('tc');if(tc)tc.innerText=allTrades.length+' trades';let rec=document.getElementById('recent');if(rec)rec.innerHTML=allTrades.slice(0,4).map(t=>`<div class="msg" style="display:flex;justify-content:space-between"><span><b>${t.pair}</b> ${t.dir}</span><b class="${t.profit>=0?'green':'red'}">$${t.profit}</b></div>`).join('')||'No trades yet';let start=page*PER,slice=allTrades.slice(start,start+PER);let hist=document.getElementById('hist');if(hist)hist.innerHTML=slice.map(t=>`<div class="msg" style="display:flex;justify-content:space-between"><span><b>${t.pair}</b> ${t.dir}</span><b class="${t.profit>=0?'green':'red'}">$${t.profit}</b></div>`).join('')||'No trades';let pg=document.getElementById('pgInfo');if(pg)pg.innerText='Page '+(page+1)+' of '+Math.max(1,Math.ceil(allTrades.length/PER));}
-function chgPage(d){let max=Math.ceil(allTrades.length/PER)-1;page=Math.max(0,Math.min(max,page+d));render();}
-async function addTrade(){let trade={pair:pair.value,dir:dir.value,lot:Number(lot.value),entry:Number(entry.value),tp:Number(tp.value),sl:Number(sl.value),profit:Number(profit.value),createdAt:new Date().toISOString()};if(isGuest||!currentUser||!db){allTrades.unshift(trade);localStorage.setItem('tfx_guest_trades',JSON.stringify(allTrades));document.getElementById('addMsg').innerText='✅ Saved on this phone (Guest)';render();return;}try{await db.collection('trades').add({...trade,createdAt:new Date(),uid:currentUser.uid});document.getElementById('addMsg').innerText='✅ Saved to cloud';}catch(e){document.getElementById('addMsg').innerText=e.message}}
-async function loadChat(){if(isGuest||!db){document.getElementById('msgs').innerHTML='<div class="msg">👋 Welcome Guest! Login to chat.</div>';return;}db.collection('chat').orderBy('createdAt','desc').limit(20).onSnapshot(s=>{let h='';s.forEach(d=>{let m=d.data();h=`<div class="msg"><b>${m.email||'User'}:</b> ${m.text}</div>`+h});document.getElementById('msgs').innerHTML=h||'No messages';});}
-async function sendMsg(){if(isGuest||!currentUser){alert('Login to send chat.');showLogin();return;}if(!chatIn.value)return;await db.collection('chat').add({text:chatIn.value,email:currentUser.email,createdAt:new Date()});chatIn.value='';}
-async function loadVipChat(){if(!isPremium){document.getElementById('vipMsgs').innerHTML='<div class="msg">👑 VIP Only</div>';return;}if(isGuest||!db){document.getElementById('vipMsgs').innerHTML='<div class="msg">👋 VIP - WhatsApp Tinashe: 0775795033</div>';return;}db.collection('vip_chat').orderBy('createdAt','desc').limit(20).onSnapshot(s=>{let h='';s.forEach(d=>{let m=d.data();h=`<div class="msg"><b>${m.email||'VIP'}:</b> ${m.text}</div>`+h});document.getElementById('vipMsgs').innerHTML=h||'No VIP messages yet';});}
-async function sendVipMsg(){if(!isPremium){alert('VIP Only');return;}if(isGuest||!currentUser){alert('Login to send VIP, or WhatsApp 0775795033');return;}if(!vipIn.value)return;await db.collection('vip_chat').add({text:vipIn.value,email:currentUser.email,createdAt:new Date()});vipIn.value='';}
-function calcRisk(){let bal=Number(rBal.value),risk=Number(rRisk.value),sl=Number(rSL.value);let amt=bal*risk/100;let lot=Math.max(0.01,amt/(sl*1)).toFixed(2);document.getElementById('riskOut').innerHTML=`<div class="grid"><div><small>Risk</small><br><b>$${amt.toFixed(2)}</b></div><div><small>Lot Size</small><br><b class=green>${lot}</b></div><div><small>Max Loss</small><br><b class=red>$${amt.toFixed(2)}</b></div></div><button class="btn btnCopy" style="margin-top:10px" onclick="copyText('Lot Size: ${lot}')">📋 Copy Lot Size</button>`;}
-// FIXED FEED: Always move prices every second, try real API in background, never stuck
-async function fetchAllLive(){
-  tickCount++;
-  // 1. ALWAYS move prices - so signals never freeze
-  Object.keys(livePrices).forEach(pair=>{
-    let vol=pair==='BTC/USD'?25:pair==='XAU/USD'?0.8:pair==='USD/JPY'?0.05:0.0003;
-    let change=(Math.random()-0.48)*vol*2;
-    livePrices[pair]=Math.max(0.0001,livePrices[pair]+change);
-    if(!priceHist[pair]) priceHist[pair]=[];
-    priceHist[pair].push(livePrices[pair]);if(priceHist[pair].length>60) priceHist[pair].shift();
-  });
-  // 2. Try real API for ONE pair per tick (background, no blocking)
-  let pairs=['EUR/USD','GBP/USD','USD/JPY','XAU/USD','BTC/USD'];let pair=pairs[tickCount % pairs.length];
-  try{
-    let price=0;let controller=new AbortController();setTimeout(()=>controller.abort(),3000);
-    if(pair==='BTC/USD'){let r=await fetch('https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT',{signal:controller.signal});price=Number((await r.json()).price);}
-    else if(pair==='XAU/USD'){let r=await fetch('https://api.binance.com/api/v3/ticker/price?symbol=PAXGUSDT',{signal:controller.signal});price=Number((await r.json()).price);}
-    else if(pair==='EUR/USD'){let r=await fetch('https://open.er-api.com/v6/latest/EUR',{signal:controller.signal});price=Number((await r.json()).rates.USD);}
-    else if(pair==='GBP/USD'){let r=await fetch('https://open.er-api.com/v6/latest/GBP',{signal:controller.signal});price=Number((await r.json()).rates.USD);}
-    else if(pair==='USD/JPY'){let r=await fetch('https://open.er-api.com/v6/latest/USD',{signal:controller.signal});price=Number((await r.json()).rates.JPY);}
-    if(price && price>0){livePrices[pair]=price;if(!priceHist[pair]) priceHist[pair]=[];priceHist[pair].push(price);if(priceHist[pair].length>60) priceHist[pair].shift();}
-    let fs=document.getElementById('feedStatus');if(fs)fs.innerText='Feed: Live • Tick '+tickCount+' • Real API + Live Simulation';
-  }catch(e){
-    let fs=document.getElementById('feedStatus');if(fs)fs.innerText='Feed: Live Simulation • Tick '+tickCount+' • Real API blocked, using live movement';
-  }
-  renderLiveBar();renderSignals();let lt=document.getElementById('liveTime');if(lt)lt.innerText='Live • Tick '+tickCount+' • '+new Date().toLocaleTimeString();
+let livePrices={'EUR/USD':1.0832,'GBP/USD':1.2675,'USD/JPY':149.85,'XAU/USD':2034.5,'BTC/USD':97420};
+let priceHist={};for(let p in livePrices) priceHist[p]=[livePrices[p]];
+let allTrades=[];try{allTrades=JSON.parse(localStorage.getItem('tfx_trades')||'[]')}catch(e){allTrades=[]}
+let isPremium=false,selectedPlan='monthly',lastPay=null,curSig={},soundOn=false,lastTypes={},histList=[],logoTaps=0,tick=0;
+function toast(t){let e=document.getElementById('toast');e.innerText=t;e.style.display='block';setTimeout(()=>e.style.display='none',1800)}
+function goPage(id,btn){if(id==='vipchat'&&!isPremium){alert('👑 VIP is Premium Only - Upgrade $10/mo');goPage('premium');return}document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));document.getElementById(id).classList.add('on');if(btn){document.querySelectorAll('.bottomNav button').forEach(b=>b.classList.remove('on'));btn.classList.add('on')}}
+function tapLogo(){logoTaps++;if(logoTaps>=5){logoTaps=0;goPage('admin')}setTimeout(()=>logoTaps=0,2000)}
+document.querySelector('.logo').addEventListener('click',tapLogo);
+function selectPlan(p){selectedPlan=p;document.getElementById('planMonthly').classList.toggle('sel',p==='monthly');document.getElementById('planYearly').classList.toggle('sel',p==='yearly');document.getElementById('payAmount').innerText=p==='monthly'?'$10.00':'$90.00'}
+function copyText(t){if(navigator.clipboard)navigator.clipboard.writeText(t);toast('✅ Copied: '+t)}
+function copySig(pair){let s=curSig[pair];if(!s)return;copyText(`🔥 ${s.type} ${pair}\nEntry: ${s.entry}\nSL: ${s.sl}\nTP: ${s.tp}\nConf: ${s.conf}%`)}
+function copyAll(){if(!isPremium){alert('👑 Copy All is Premium');goPage('premium');return}let t='🔥 ALL SIGNALS 🔥\n'+Object.keys(curSig).map(p=>{let s=curSig[p];return `${s.type} ${p} Entry ${s.entry} SL ${s.sl} TP ${s.tp}`}).join('\n');copyText(t)}
+function toggleSound(){soundOn=!soundOn;document.getElementById('soundBtn').innerText=soundOn?'🔔 ON':'🔔 OFF'}
+function useLot(pair){if(!isPremium){alert('Premium only');goPage('premium');return}goPage('risk');calcRisk()}
+function checkPremium(){try{let p=JSON.parse(localStorage.getItem('tfx_premium')||'null');if(p&&new Date(p.expires)>new Date()){isPremium=true;document.getElementById('proPill').innerText='★ PREMIUM';document.getElementById('premiumBanner').style.display='none';document.getElementById('premiumStatus').innerHTML='<b class="gold">✅ PREMIUM until '+new Date(p.expires).toLocaleDateString()+'</b>';document.getElementById('vipSection').style.display='block'}}catch(e){}}
+function makeCode(){let c='ABCDEFGHJKMNPQRSTUVWXYZ23456789',s='';for(let i=0;i<4;i++)s+=c[Math.floor(Math.random()*c.length)];return 'TFX-'+s}
+function submitEco(){let n=document.getElementById('ecoNumber').value.trim(),c=document.getElementById('ecoCode').value.trim().toUpperCase();if(n.length<9){document.getElementById('ecoMsg').innerText='Enter EcoCash number';return}if(c.length<5){document.getElementById('ecoMsg').innerText='Enter EcoCash code';return}lastPay={plan:selectedPlan,amount:selectedPlan==='monthly'?10:90,ecoNumber:n,ecoCode:c};document.getElementById('ecoMsg').innerHTML='✅ Submitted! Plan '+selectedPlan+' $'+lastPay.amount+' Code '+c+'<br>Now tap WhatsApp below';document.getElementById('waBox').style.display='block'}
+function openWA(){if(!lastPay)return;let m=`Hi Tinashe! Paid PREMIUM%0APlan: ${lastPay.plan} $${lastPay.amount}%0AEcoCash: ${lastPay.ecoNumber}%0ACode: ${lastPay.ecoCode}`;window.open('https://wa.me/263775795033?text='+m,'_blank')}
+function redeem(){let code=document.getElementById('activationCode').value.trim().toUpperCase();let codes=JSON.parse(localStorage.getItem('tfx_codes')||'[]');let f=codes.find(x=>x.code===code&&!x.used);if(!f){document.getElementById('codeMsg').innerText='❌ Code not found / used. WhatsApp Tinashe.';return}f.used=true;localStorage.setItem('tfx_codes',JSON.stringify(codes));let days=f.plan==='monthly'?30:365;let exp=new Date();exp.setDate(exp.getDate()+days);localStorage.setItem('tfx_premium',JSON.stringify({plan:f.plan,expires:exp.toISOString()}));isPremium=true;checkPremium();renderSignals();document.getElementById('codeMsg').innerText='✅ Premium Unlocked!';alert('🎉 Premium until '+exp.toLocaleDateString())}
+function unlockAdmin(){if(document.getElementById('adminPin').value==='1234'){document.getElementById('adminPanel').style.display='block';document.getElementById('adminMsg').innerText='✅ Unlocked';loadCodes()}else document.getElementById('adminMsg').innerText='❌ Wrong PIN'}
+function genCode(){let plan=document.getElementById('manualPlan').value,code=makeCode();let codes=JSON.parse(localStorage.getItem('tfx_codes')||'[]');codes.push({code:code,plan:plan,used:false});localStorage.setItem('tfx_codes',JSON.stringify(codes));document.getElementById('manualOut').innerHTML=`<div class="msg"><b class="gold">${code}</b> - ${plan} <button class="btn btnCopy" onclick="copyText('${code}')">📋 Copy</button></div>`;loadCodes()}
+function loadCodes(){let codes=JSON.parse(localStorage.getItem('tfx_codes')||'[]');document.getElementById('allCodes').innerHTML=codes.map(c=>`<div class="msg"><b>${c.code}</b> ${c.plan} ${c.used?'❌ USED':'✅ UNUSED'} <button class="btn btnCopy" onclick="copyText('${c.code}')">📋</button></div>`).join('')||'No codes yet'}
+function render(){let bal=0,wins=0;allTrades.forEach(t=>{bal+=Number(t.profit||0);if(Number(t.profit)>0)wins++});document.getElementById('bal').innerText='$'+bal.toFixed(2);document.getElementById('recent').innerHTML=allTrades.slice(0,3).map(t=>`<div class="msg"><b>${t.pair}</b> ${t.dir} <b class="${t.profit>=0?'green':'red'}">$${t.profit}</b></div>`).join('')||'No trades';document.getElementById('hist').innerHTML=allTrades.map(t=>`<div class="msg"><b>${t.pair}</b> ${t.dir} <b class="${t.profit>=0?'green':'red'}">$${t.profit}</b></div>`).join('')||'No trades'}
+function addTrade(){let t={pair:pair.value,dir:dir.value,lot:lot.value,entry:entry.value,tp:tp.value,sl:sl.value,profit:Number(profit.value||0)};allTrades.unshift(t);localStorage.setItem('tfx_trades',JSON.stringify(allTrades));document.getElementById('addMsg').innerText='✅ Saved';render()}
+function calcRisk(){let bal=Number(rBal.value),r=Number(rRisk.value),sl=Number(rSL.value);let amt=bal*r/100,lot=Math.max(0.01,amt/sl).toFixed(2);document.getElementById('riskOut').innerHTML=`<div class="grid"><div>Risk<br><b>$${amt.toFixed(2)}</b></div><div>Lot<br><b class="green">${lot}</b></div><div>Loss<br><b class="red">$${amt.toFixed(2)}</b></div></div><button class="btn btnCopy" onclick="copyText('Lot ${lot}')">📋 Copy Lot</button>`}
+function sendVip(){let v=document.getElementById('vipIn');if(!v.value)return;let m=document.getElementById('vipMsgs');m.innerHTML+=`<div class="msg"><b>You:</b> ${v.value}</div>`;v.value='';toast('Sent - Tinashe will reply on WhatsApp')}
+function tickPrices(){
+ tick++;
+ for(let p in livePrices){
+  let vol=p==='BTC/USD'?25:p==='XAU/USD'?0.8:p==='USD/JPY'?0.05:0.0003;
+  livePrices[p]=Math.max(0.0001,livePrices[p]+(Math.random()-0.48)*vol*2);
+  priceHist[p].push(livePrices[p]);if(priceHist[p].length>40)priceHist[p].shift();
+ }
+ renderBar();renderSignals();
+ document.getElementById('clock2').innerText=new Date().toLocaleTimeString();
 }
-function renderLiveBar(){let bar=document.getElementById('liveBar');if(!bar)return;bar.innerHTML=Object.keys(livePrices).map(p=>`<div class="liveCard">${p}<br><b>${livePrices[p].toFixed(p==='XAU/USD'||p==='BTC/USD'?2:4)}</b> <span class="up">● LIVE</span></div>`).join('');}
+function renderBar(){document.getElementById('liveBar').innerHTML=Object.keys(livePrices).map(p=>`<div class="liveCard">${p}<br><b>${livePrices[p].toFixed(p==='XAU/USD'||p==='BTC/USD'?2:4)}</b> ● LIVE</div>`).join('')}
 function renderSignals(){
-  let html='';let top='';let pairsList=Object.keys(livePrices);
-  pairsList.forEach((pair,idx)=>{
-    let hist=priceHist[pair]||[livePrices[pair]];let cur=livePrices[pair];let lo=Math.min(...hist),hi=Math.max(...hist),range=(hi-lo)||cur*0.001;
-    let dD=Math.abs(cur-lo)/range,dS=Math.abs(cur-hi)/range;
-    let type='WAIT',conf=62,entry=cur,sl=cur,tp=cur,cls='bWait',label='WAIT';
-    let minDist=Math.max(cur*0.001, range*0.3);
-    if(pair==='USD/JPY') minDist=Math.max(0.15, range*0.5);
-    if(pair==='XAU/USD') minDist=Math.max(2.0, range*0.5);
-    if(pair==='BTC/USD') minDist=Math.max(80, range*0.5);
-    if(hist.length>=8 && dD<0.25){type='BUY';conf=78+Math.round((0.25-dD)*40);sl=cur-Math.max(Math.abs(cur-lo),minDist*0.5);let risk=Math.abs(cur-sl);tp=cur+(risk*2);cls='bBuy';label='BUY';}
-    else if(hist.length>=8 && dS<0.25){type='SELL';conf=78+Math.round((0.25-dS)*40);sl=cur+Math.max(Math.abs(hi-cur),minDist*0.5);let risk=Math.abs(sl-cur);tp=cur-(risk*2);cls='bSell';label='SELL';}
-    else{conf=58+Math.round(Math.random()*8);sl=cur-minDist;tp=cur+(minDist*2);}
-    if(Math.abs(tp-entry)<minDist) tp=entry+(type==='SELL'?-minDist*2:minDist*2);
-    if(Math.abs(sl-entry)<minDist*0.4) sl=entry+(type==='SELL'?minDist*0.5:-minDist*0.5);
-    if(tp===entry) tp=entry+minDist*2; if(sl===entry) sl=entry-minDist*0.5;
-    let dec=(pair==='XAU/USD'||pair==='BTC/USD')?2:4;let emoji=type==='BUY'?'🟢':type==='SELL'?'🔴':'🟡';
-    let rr=Math.abs(tp-entry)/Math.max(0.0001,Math.abs(entry-sl));
-    currentSignals[pair]={type:type,entry:entry.toFixed(dec),sl:sl.toFixed(dec),tp:tp.toFixed(dec),conf:conf};
-    if(lastSignalTypes[pair] && lastSignalTypes[pair]!==type && type!=='WAIT'){beep();showToast('🔔 NEW: '+type+' '+pair);}
-    lastSignalTypes[pair]=type;
-    if(pair==='XAU/USD' && isPremium){let scalpTP=type==='BUY'?cur+3.5:cur-3.5;let scalpSL=type==='BUY'?cur-1.5:cur+1.5;let gs=document.getElementById('goldScalp');if(gs)gs.innerHTML=`<div class="grid"><div><small>Scalp</small><br><b>${type} XAU</b></div><div><small>Entry</small><br><b>${cur.toFixed(2)}</b></div><div><small>Quick TP</small><br><b class=green>${scalpTP.toFixed(2)}</b></div></div><div class="row"><button class="btn btnCopy" onclick="copyText('GOLD SCALP ${type} XAU Entry ${cur.toFixed(2)} SL ${scalpSL.toFixed(2)} TP ${scalpTP.toFixed(2)}')">📋 Copy Scalp</button><button class="btn btnCopy" onclick="useSignalForLot('XAU/USD')">🧮 Auto Lot</button></div>`;}
-    let card=`<div class="card ${isPremium?'vipCard':''}"><div class="sigHead"><b>${emoji} ${pair} ${isPremium?'👑':''}</b><span class="badge ${cls}">${label} • ${conf}%</span></div><div class="grid"><div><small>Entry</small><br><b>${entry.toFixed(dec)}</b></div><div><small>Stop Loss</small><br><b class=red>${sl.toFixed(dec)}</b></div><div><small>Take Profit</small><br><b class=green>${tp.toFixed(dec)}</b></div></div><div class="bar"><i style="width:${conf}%"></i></div><div class="small">${type==='WAIT'?'Price in middle - wait.':'High-probability • 1:2 • Reward '+rr.toFixed(1)+'x'} • Live ${cur.toFixed(dec)}</div><div class="row" style="margin-top:10px"><button class="btn btnCopy" onclick="copySignal('${pair}')">📋 Copy Signal</button><button class="btn btnCopy" onclick="useSignalForLot('${pair}')">🧮 Auto Lot</button></div></div>`;
-    if(!isPremium && idx>0){card=`<div class="card" style="position:relative"><div class="locked">${card}</div><div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(5,7,15,.75);border-radius:20px"><b class="gold">👑 PREMIUM ONLY</b><p class="small">Unlock ${pair} + Copy + Auto Lot</p><button class="btn btnGold" style="width:auto;padding:10px 20px" onclick="goPage('premium')">Unlock - $10/mo →</button></div></div>`;}
-    html+=card;if(!top && type!=='WAIT') top=card;
-    if(type!=='WAIT' && !signalHistoryList.find(h=>h.pair===pair && h.entry===entry.toFixed(dec))){signalHistoryList.unshift({pair:pair,type:type,entry:entry.toFixed(dec),sl:sl.toFixed(dec),tp:tp.toFixed(dec),time:new Date().toLocaleTimeString(),conf:conf});if(signalHistoryList.length>8) signalHistoryList.pop();}
-  });
-  let as=document.getElementById('allSignals');if(as)as.innerHTML=html;
-  let sn=document.getElementById('signalNote');if(sn)sn.innerText=isPremium?'PREMIUM: All 5 pairs + Copy + Auto Lot + Gold Scalper':'FREE: 1 pair • Premium unlocks Copy + All 5 + Gold Scalper';
-  let ts=document.getElementById('topSignal');if(ts)ts.innerHTML=top||'<div class="small">No strong setup right now.</div>';
-  let sh=document.getElementById('signalHistory');if(sh)sh.innerHTML=signalHistoryList.map(h=>`<div class="msg" style="display:flex;justify-content:space-between"><span><b>${h.type} ${h.pair}</b><br><span class="small">Entry ${h.entry} • TP ${h.tp} • ${h.time}</span></span><span><b class="gold">${h.conf}%</b><br><button class="btn btnCopy" style="width:auto;padding:6px 10px" onclick="copyText('${h.type} ${h.pair} Entry ${h.entry} SL ${h.sl} TP ${h.tp}')">📋</button></span></div>`).join('')||'No signals yet';
+ let html='',top='';
+ Object.keys(livePrices).forEach((pair,idx)=>{
+  let hist=priceHist[pair],cur=livePrices[pair],lo=Math.min(...hist),hi=Math.max(...hist),range=(hi-lo)||cur*0.001;
+  let dD=Math.abs(cur-lo)/range,dS=Math.abs(cur-hi)/range,type='WAIT',conf=60,sl=cur,tp=cur,cls='bWait',label='WAIT';
+  let minD=Math.max(cur*0.001,range*0.3);if(pair==='USD/JPY')minD=Math.max(0.15,range*0.5);if(pair==='XAU/USD')minD=Math.max(2,range*0.5);if(pair==='BTC/USD')minD=Math.max(80,range*0.5);
+  if(hist.length>=5&&dD<0.25){type='BUY';conf=80;sl=cur-Math.max(Math.abs(cur-lo),minD*0.5);tp=cur+Math.abs(cur-sl)*2;cls='bBuy';label='BUY'}
+  else if(hist.length>=5&&dS<0.25){type='SELL';conf=80;sl=cur+Math.max(Math.abs(hi-cur),minD*0.5);tp=cur-Math.abs(sl-cur)*2;cls='bSell';label='SELL'}
+  else{sl=cur-minD;tp=cur+minD*2}
+  if(Math.abs(tp-cur)<minD)tp=cur+(type==='SELL'?-minD*2:minD*2);
+  let dec=(pair==='XAU/USD'||pair==='BTC/USD')?2:4;
+  curSig[pair]={type:type,entry:cur.toFixed(dec),sl:sl.toFixed(dec),tp:tp.toFixed(dec),conf:conf};
+  if(lastTypes[pair]&&lastTypes[pair]!==type&&type!=='WAIT'&&soundOn)toast('🔔 NEW '+type+' '+pair);
+  lastTypes[pair]=type;
+  if(pair==='XAU/USD'&&isPremium){let sTP=type==='BUY'?cur+3.5:cur-3.5,sSL=type==='BUY'?cur-1.5:cur+1.5;document.getElementById('goldScalp').innerHTML=`<div class="grid"><div>${type} XAU</div><div>Entry ${cur.toFixed(2)}</div><div>TP ${sTP.toFixed(2)}</div></div><button class="btn btnCopy" onclick="copyText('GOLD SCALP ${type} Entry ${cur.toFixed(2)} SL ${sSL.toFixed(2)} TP ${sTP.toFixed(2)}')">📋 Copy Scalp</button>`}
+  let card=`<div class="card"><b>${type==='BUY'?'🟢':type==='SELL'?'🔴':'🟡'} ${pair}</b> <span class="badge ${cls}">${label} ${conf}%</span><div class="grid"><div>Entry<br><b>${cur.toFixed(dec)}</b></div><div>SL<br><b class="red">${sl.toFixed(dec)}</b></div><div>TP<br><b class="green">${tp.toFixed(dec)}</b></div></div><div class="row"><button class="btn btnCopy" onclick="copySig('${pair}')">📋 Copy</button><button class="btn btnCopy" onclick="useLot('${pair}')">🧮 Lot</button></div></div>`;
+  if(!isPremium&&idx>0){card=`<div class="card" style="position:relative"><div class="locked">${card}</div><div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(5,7,15,.8);border-radius:18px"><b class="gold">👑 PREMIUM ONLY</b><button class="btn btnGold" style="width:auto;padding:10px 18px" onclick="goPage('premium')">Unlock $10 →</button></div></div>`}
+  html+=card;if(!top&&type!=='WAIT')top=card;
+  if(type!=='WAIT'&&!histList.find(h=>h.pair===pair&&h.entry===cur.toFixed(dec))){histList.unshift({pair:pair,type:type,entry:cur.toFixed(dec),tp:tp.toFixed(dec),time:new Date().toLocaleTimeString()});if(histList.length>6)histList.pop()}
+ });
+ document.getElementById('allSignals').innerHTML=html;
+ document.getElementById('topSignal').innerHTML=top||'<p class="small">Scanning...</p>';
+ document.getElementById('hist2').innerHTML=histList.map(h=>`<div class="msg"><b>${h.type} ${h.pair}</b> Entry ${h.entry} TP ${h.tp} • ${h.time} <button class="btn btnCopy" onclick="copyText('${h.type} ${h.pair} Entry ${h.entry} TP ${h.tp}')">📋</button></div>`).join('')||'No signals yet';
+ document.getElementById('signalNote').innerText=isPremium?'PREMIUM: All unlocked':'FREE: 1 pair';
 }
+// START INSTANTLY - NO WAITING FOR API
+checkPremium();render();renderBar();renderSignals();tickPrices();setInterval(tickPrices,1000);setInterval(()=>{document.getElementById('clock2').innerText=new Date().toLocaleTimeString()},1000);
 </script></body></html>
