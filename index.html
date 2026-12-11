@@ -1,77 +1,90 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TinasheFX Pro</title>
+<title>TinasheFX • Pro</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,system-ui;background:#070b14;color:#e8ecf5}
-header{padding:14px 16px;background:#0b1120;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1a2540;position:sticky;top:0;z-index:20}
-.logo{font-weight:900;letter-spacing:.5px;font-size:18px}.logo span{color:#00e676}
-.pro{font-size:10px;background:linear-gradient(90deg,#ffd700,#ffaa00);color:#000;padding:3px 8px;border-radius:20px;font-weight:900}
-.liveBar{display:flex;gap:8px;overflow-x:auto;padding:10px 12px;background:#0b1120;border-bottom:1px solid #1a2540}
-.liveBar div{background:#131c33;padding:8px 12px;border-radius:12px;white-space:nowrap;font-size:13px;min-width:130px}
-.liveBar b{font-size:15px}.up{color:#00e676}.down{color:#ff5252}
-nav{display:flex;gap:6px;padding:10px;background:#0b1120;position:sticky;top:57px;z-index:19;overflow-x:auto}
-nav button{flex:1;min-width:72px;padding:10px 6px;border:0;border-radius:12px;background:#141d35;color:#aab4d0;font-weight:700;font-size:12px}
-nav button.on{background:#fff;color:#000}
-.page{display:none;padding:14px}.page.on{display:block}
-.card{background:#0f172a;border:1px solid #1a2540;padding:16px;border-radius:16px;margin-bottom:12px}
-input,select{width:100%;padding:12px;margin:6px 0;border-radius:12px;border:1px solid #223055;background:#070b14;color:#fff;font-size:15px}
-.btn{width:100%;padding:13px;border:0;border-radius:12px;background:#00e676;font-weight:900;font-size:16px;color:#000}
-.btn2{background:#fff;color:#000}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#05070f;color:#eef1f8;padding-bottom:90px}
+header{padding:16px 18px 10px;background:linear-gradient(180deg,#0a0f22,#05070f);position:sticky;top:0;z-index:20}
+.topRow{display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:900;font-size:22px}.logo i{font-style:normal;background:linear-gradient(90deg,#00e676,#00bfff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#ffd700,#ff6b00);display:flex;align-items:center;justify-content:center;font-weight:900;color:#000}
+.proPill{font-size:10px;background:linear-gradient(90deg,#ffd700,#ffaa00);color:#000;padding:4px 9px;border-radius:20px;font-weight:900}
+.greet{margin:10px 0 0}.greet h1{margin:0;font-size:22px}.greet p{margin:4px 0;color:#8a94b0;font-size:13px}
+.hero{margin:14px 16px;background:linear-gradient(135deg,#0f2a1a 0%,#0a1a33 50%,#1a0a2e 100%);border:1px solid #1e3a2a;border-radius:22px;padding:18px;position:relative;overflow:hidden}
+.hero small{color:#00e676;font-weight:800;letter-spacing:1px;font-size:11px}.hero h2{margin:6px 0;font-size:32px}.hero p{margin:0;color:#aab4d0;font-size:13px}
+.heroBtn{margin-top:12px;background:#fff;color:#000;border:0;padding:11px 18px;border-radius:12px;font-weight:900}
+.liveRow{display:flex;gap:10px;overflow-x:auto;padding:0 16px}.liveRow::-webkit-scrollbar{display:none}
+.liveCard{min-width:135px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);padding:12px;border-radius:16px}
+.liveCard small{color:#8a94b0}.liveCard b{font-size:16px}.up{color:#00e676}
+.page{display:none;padding:16px}.page.on{display:block;animation:fade .3s}@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);padding:16px;border-radius:20px;margin-bottom:12px}
+input,select{width:100%;padding:13px;margin:6px 0;border-radius:14px;border:1px solid #223055;background:#0a0f1e;color:#fff;font-size:15px}
+.btn{width:100%;padding:14px;border:0;border-radius:14px;background:linear-gradient(90deg,#00e676,#00c853);font-weight:900;font-size:16px;color:#000;box-shadow:0 8px 20px #00e67644}
+.btn2{background:#fff;color:#000;box-shadow:none}.btnGhost{background:transparent;border:1px solid #2a3555;color:#fff;box-shadow:none}
 .small{font-size:12px;color:#8a94b0}.green{color:#00e676}.red{color:#ff5252}.gold{color:#ffd700}
-.row{display:flex;gap:10px}.row>div{flex:1}
-.big{font-size:28px;font-weight:900;margin:4px 0}
+.row{display:flex;gap:10px}.row>div{flex:1}.big{font-size:26px;font-weight:900}
 .bar{height:8px;background:#1a2540;border-radius:20px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,#00e676,#00bfff)}
-.sig{border:1px solid #1a2540}.sigHead{display:flex;justify-content:space-between;align-items:center}
-.badge{font-size:11px;padding:4px 8px;border-radius:20px;font-weight:800}.bBuy{background:#00e676;color:#000}.bSell{background:#ff5252;color:#fff}.bWait{background:#2a344d;color:#ffd700}
-.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:10px 0}.grid div{background:#070b14;padding:10px;border-radius:12px;text-align:center}.grid small{color:#8a94b0;font-size:11px}.grid b{font-size:14px}
-.msg{padding:10px;background:#141d35;border-radius:12px;margin:6px 0;font-size:14px}
-#loginBox{max-width:400px;margin:40px auto;padding:16px}
-.dot{width:8px;height:8px;background:#00e676;border-radius:50%;display:inline-block;animation:pulse 1.5s infinite}@keyframes pulse{0%{opacity:1}50%{opacity:.3}100%{opacity:1}}
+.sigHead{display:flex;justify-content:space-between;align-items:center}
+.badge{font-size:11px;padding:6px 10px;border-radius:20px;font-weight:900}.bBuy{background:#00e676;color:#000}.bSell{background:#ff5252;color:#fff}.bWait{background:#2a344d;color:#ffd700}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:12px 0}.grid div{background:#070b14;padding:11px;border-radius:14px;text-align:center}.grid small{color:#8a94b0;font-size:11px}.grid b{font-size:14px}
+.msg{padding:11px;background:rgba(255,255,255,.06);border-radius:14px;margin:6px 0;font-size:14px}
+#loginBox{max-width:420px;margin:20px auto;padding:16px}
+.loginHero{text-align:center;padding:10px 0}.loginHero h1{font-size:34px;margin:0}.loginHero h1 i{font-style:normal;background:linear-gradient(90deg,#00e676,#00bfff,#ffd700);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.dot{width:8px;height:8px;background:#00e676;border-radius:50%;display:inline-block;animation:pulse 1.2s infinite}@keyframes pulse{0%{box-shadow:0 0 0 0 #00e67688}100%{box-shadow:0 0 0 8px transparent}}
+.bottomNav{position:fixed;bottom:0;left:0;right:0;background:rgba(10,15,30,.95);backdrop-filter:blur(12px);border-top:1px solid rgba(255,255,255,.1);display:flex;padding:10px 8px calc(10px + env(safe-area-inset-bottom));z-index:30}
+.bottomNav button{flex:1;border:0;background:transparent;color:#8a94b0;font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px}
+.bottomNav button span{font-size:20px}.bottomNav button.on{color:#fff}
+.stat{text-align:center}
 </style></head><body>
-<header><div class="logo">TINASHE<span>FX</span></div><div style="display:flex;gap:8px;align-items:center"><span class="small"><span class="dot"></span> LIVE</span><span class="pro">PRO</span></div></header>
-<div class="liveBar" id="liveBar"><div>Connecting to live market...</div></div>
+<header><div class="topRow"><div class="logo">TINASHE<i>FX</i></div><div style="display:flex;gap:8px;align-items:center"><span class="proPill">★ PRO</span><div class="avatar" id="avatarLetter">G</div></div></div>
+<div class="greet"><h1 id="greetTitle">Welcome 👋</h1><p><span class="dot"></span> Live market • 1s engine • <span id="clock2">—</span> • <span id="userStatus">Guest Mode</span></p></div></header>
 
-<div id="loginBox"><div class="card"><h2 style="margin:0">Welcome back</h2><p class="small">Professional trading terminal</p>
-<input id="email" placeholder="Email"><input id="pass" type="password" placeholder="Password">
-<button class="btn" onclick="doLogin()">Continue</button><p class="small" id="loginMsg"></p></div></div>
+<div class="liveRow" id="liveBar"><div class="liveCard">Connecting...</div></div>
+
+<div id="loginBox"><div class="loginHero"><h1>TINASHE<i>FX</i></h1><p class="small">Professional trading terminal<br>Login is OPTIONAL - explore first</p></div>
+<div class="card">
+<button class="btn" onclick="enterAsGuest()" style="margin-bottom:10px">✦ Continue as Guest - No Login Needed</button>
+<p class="small" style="text-align:center">— OR login to sync trades across devices —</p>
+<input id="email" placeholder="📧 Email (optional)"><input id="pass" type="password" placeholder="🔒 Password (optional)">
+<button class="btn btnGhost" onclick="doLogin()">Login / Create Account</button>
+<p class="small" id="loginMsg" style="text-align:center"></p>
+<p class="small" style="text-align:center">Guest trades save on this phone only.<br>Login saves to cloud.</p></div></div>
 
 <div id="app" style="display:none">
-<nav>
-<button class="on" onclick="show('dash',this)">Overview</button>
-<button onclick="show('signals',this)">Signals</button>
-<button onclick="show('trades',this)">Trades</button>
-<button onclick="show('add',this)">+ Trade</button>
-<button onclick="show('risk',this)">Calculator</button>
-<button onclick="show('chat',this)">Community</button>
-</nav>
-
 <div id="dash" class="page on">
-<div class="row"><div class="card"><div class="small">Total Balance</div><div class="big" id="bal">$0.00</div><div class="small" id="plLine">—</div></div>
-<div class="card"><div class="small">Win Rate</div><div class="big" id="wr">0%</div><div class="bar"><i id="wrBar" style="width:0%"></i></div><div class="small" id="tc">0 trades</div></div></div>
-<div class="card"><div style="display:flex;justify-content:space-between"><b>Market Overview</b><span class="small" id="mkt">—</span></div><div class="small" id="clock"></div><div class="small" id="liveTime"></div></div>
-<div class="card"><b>Top Opportunity</b><div id="topSignal" style="margin-top:10px"></div></div>
-<div class="card"><b>Recent Activity</b><div id="recent"></div></div>
+<div class="hero"><small>✦ TOTAL BALANCE</small><h2 id="bal">$0.00</h2><p id="plLine">Log trades to see growth</p><button class="heroBtn" onclick="goPage('add')">+ Log New Trade</button></div>
+<div class="row"><div class="card stat"><div class="small">Win Rate</div><b id="wr" class="green">0%</b><div class="bar"><i id="wrBar" style="width:0%"></i></div><div class="small" id="tc">0 trades</div></div>
+<div class="card stat"><div class="small">Market</div><b id="mkt2">—</b><div class="small" id="clock">—</div><div class="small" id="liveTime"></div></div></div>
+<div class="card"><b>🔥 Top Opportunity</b><div id="topSignal" style="margin-top:10px"></div></div>
+<div class="card"><b>Recent Activity</b><div id="recent"></div><button class="btn btnGhost" onclick="showLogin()" id="loginPromptBtn" style="margin-top:10px">🔐 Login to Sync Trades to Cloud (Optional)</button></div>
 </div>
 
 <div id="signals" class="page">
-<div class="card"><b>Live Signals</b><p class="small">Analysed in background from real market structure • Updates every 15s • No manual refresh needed</p><div id="allSignals"></div></div>
-<div class="card"><b>How signals are generated</b><p class="small">Our engine analyses real swing highs/lows, liquidity zones and momentum in the background. You only see the final high-probability setup. Never trade more than 2% per signal.</p></div>
-</div>
+<div class="card" style="background:linear-gradient(135deg,#0f2a1a,#0a1a33)"><b>⚡ Live Signals</b><p class="small">No login needed • Engine analyses real structure • Updates every 1s</p></div>
+<div id="allSignals"></div></div>
 
-<div id="trades" class="page"><div class="card"><b>Trade History</b><div id="hist"></div>
+<div id="trades" class="page"><div class="card"><b>📈 Trade History</b><div id="hist"></div>
 <div class="row"><button class="btn btn2" onclick="chgPage(-1)">← Prev</button><button class="btn btn2" onclick="chgPage(1)">Next →</button></div><p class="small" id="pgInfo"></p></div></div>
 
-<div id="add" class="page"><div class="card"><h3 style="margin:0">Log Trade</h3>
+<div id="add" class="page"><div class="card"><h3 style="margin:0">✍️ Log Trade</h3><p class="small" id="addNote">Guest mode - saves on this phone</p>
 <select id="pair"><option>EUR/USD</option><option>GBP/USD</option><option>USD/JPY</option><option>XAU/USD</option><option>BTC/USD</option></select>
 <div class="row"><select id="dir"><option>BUY</option><option>SELL</option></select><input id="lot" type="number" placeholder="Lot 0.10" step="0.01"></div>
 <div class="row"><input id="entry" type="number" placeholder="Entry"><input id="tp" type="number" placeholder="TP"></div>
 <div class="row"><input id="sl" type="number" placeholder="SL"><input id="profit" type="number" placeholder="Profit $"></div>
-<button class="btn" onclick="addTrade()">Save Trade</button><p id="addMsg" class="small"></p></div></div>
+<button class="btn" onclick="addTrade()">Save Trade ✓</button><p id="addMsg" class="small"></p></div></div>
 
-<div id="risk" class="page"><div class="card"><h3 style="margin:0">Position Size Calculator</h3>
-<input id="rBal" type="number" value="100" placeholder="Balance $"><input id="rRisk" type="number" value="2" placeholder="Risk %"><input id="rSL" type="number" value="30" placeholder="SL pips">
-<button class="btn" onclick="calcRisk()">Calculate</button><div id="riskOut" style="margin-top:12px"></div></div></div>
+<div id="risk" class="page"><div class="card"><h3 style="margin:0">🧮 Smart Calculator</h3><p class="small">No login needed</p>
+<input id="rBal" type="number" value="100"><input id="rRisk" type="number" value="2"><input id="rSL" type="number" value="30">
+<button class="btn" onclick="calcRisk()">Calculate Lot Size</button><div id="riskOut" style="margin-top:12px"></div></div></div>
 
-<div id="chat" class="page"><div class="card"><b>Community</b><div id="msgs"></div><input id="chatIn" placeholder="Share your view..."><button class="btn" onclick="sendMsg()">Send</button></div></div>
+<div id="chat" class="page"><div class="card"><b>💬 Community</b><p class="small" id="chatNote">Guest can read • Login to send</p><div id="msgs"></div><input id="chatIn" placeholder="Share your view..."><button class="btn" onclick="sendMsg()">Send</button></div></div>
+
+<div class="bottomNav">
+<button class="on" onclick="goPage('dash',this)"><span>🏠</span>Home</button>
+<button onclick="goPage('signals',this)"><span>⚡</span>Signals</button>
+<button onclick="goPage('add',this)"><span>➕</span>Trade</button>
+<button onclick="goPage('trades',this)"><span>📈</span>History</button>
+<button onclick="goPage('risk',this)"><span>🧮</span>Calc</button>
+<button onclick="goPage('chat',this)"><span>💬</span>Chat</button>
+</div>
 </div>
 
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
@@ -80,65 +93,60 @@ input,select{width:100%;padding:12px;margin:6px 0;border-radius:12px;border:1px 
 <script>
 const firebaseConfig={apiKey:"AIzaSyCX2gzVtFPpOvGAy-_LypVQR2eq6ofwxoQ",authDomain:"tinashefx.firebaseapp.com",projectId:"tinashefx",storageBucket:"tinashefx.appspot.com",messagingSenderId:"1040355126003",appId:"1:1040355126003:web:37ae69f788bbc5ce2c2586"};
 firebase.initializeApp(firebaseConfig);const auth=firebase.auth(),db=firebase.firestore();
-let allTrades=[],page=0;const PER=10;
-let priceHist={}; // BACKGROUND SMC ENGINE - hidden, stores real prices
-let livePrices={};
-function show(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));document.getElementById(id).classList.add('on');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on'));btn.classList.add('on');}
-async function doLogin(){try{await auth.signInWithEmailAndPassword(email.value,pass.value);document.getElementById('loginMsg').innerText='Logging in...'}catch(e){document.getElementById('loginMsg').innerText=e.message}}
-auth.onAuthStateChanged(u=>{if(u){document.getElementById('loginBox').style.display='none';document.getElementById('app').style.display='block';loadTrades();loadChat();fetchAllLive();setInterval(fetchAllLive,15000);setInterval(updateClock,1000);}});
-function updateClock(){let d=new Date();document.getElementById('clock').innerText=d.toLocaleString('en-ZA',{timeZone:'Africa/Harare'})+' • Harare';let h=d.getUTCHours();document.getElementById('mkt').innerHTML=(h>=7&&h<20)?'<span class=green>● London / New York Open</span>':'<span class=gold>● Asia Session</span>';}
-async function loadTrades(){db.collection('trades').orderBy('createdAt','desc').limit(100).onSnapshot(s=>{allTrades=[];s.forEach(d=>allTrades.push({id:d.id,...d.data()}));render();});}
+let allTrades=[],page=0;const PER=10;let priceHist={};let livePrices={};let tickCount=0;let isGuest=true;let currentUser=null;
+function goPage(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));document.getElementById(id).classList.add('on');if(btn){document.querySelectorAll('.bottomNav button').forEach(b=>b.classList.remove('on'));btn.classList.add('on');}}
+function show(id,btn){goPage(id,btn);}
+function showLogin(){document.getElementById('app').style.display='none';document.getElementById('loginBox').style.display='block';window.scrollTo(0,0);}
+function enterAsGuest(){isGuest=true;currentUser=null;document.getElementById('loginBox').style.display='none';document.getElementById('app').style.display='block';document.getElementById('userStatus').innerText='Guest Mode • Login optional';document.getElementById('greetTitle').innerText='Welcome, Guest 👋';document.getElementById('avatarLetter').innerText='G';loadLocalTrades();startEngine();}
+function startEngine(){fetchAllLive();setInterval(fetchAllLive,1000);setInterval(updateClock,1000);}
+// Auto-enter as guest on load - NO forced login
+window.addEventListener('load',()=>{setTimeout(()=>{if(!currentUser){enterAsGuest();}},500);});
+async function doLogin(){try{let u=await auth.signInWithEmailAndPassword(email.value,pass.value);currentUser=u.user;isGuest=false;document.getElementById('loginMsg').innerText='Welcome back!';document.getElementById('loginBox').style.display='none';document.getElementById('app').style.display='block';document.getElementById('userStatus').innerText='Logged in: '+u.user.email;document.getElementById('greetTitle').innerText='Welcome back 👋';document.getElementById('avatarLetter').innerText=u.user.email[0].toUpperCase();document.getElementById('loginPromptBtn').style.display='none';document.getElementById('addNote').innerText='Logged in - saves to cloud';loadTrades();}catch(e){ // If login fails, try create account, else stay guest
+  try{let u=await auth.createUserWithEmailAndPassword(email.value,pass.value);currentUser=u.user;isGuest=false;document.getElementById('loginBox').style.display='none';document.getElementById('app').style.display='block';document.getElementById('userStatus').innerText='Account created: '+u.user.email;loadTrades();}catch(e2){document.getElementById('loginMsg').innerText=e2.message+' • You can still Continue as Guest';}}}
+auth.onAuthStateChanged(u=>{if(u){currentUser=u;isGuest=false;document.getElementById('userStatus').innerText='Logged in: '+u.email;document.getElementById('loginPromptBtn').style.display='none';loadTrades();}});
+function updateClock(){let d=new Date();let s=d.toLocaleString('en-ZA',{timeZone:'Africa/Harare'});let el=document.getElementById('clock');if(el)el.innerText=s;document.getElementById('clock2').innerText=s;let h=d.getUTCHours();document.getElementById('mkt2').innerText=(h>=7&&h<20)?'London / NY Open':'Asia Session';}
+function loadLocalTrades(){try{allTrades=JSON.parse(localStorage.getItem('tfx_guest_trades')||'[]');}catch(e){allTrades=[];}render();}
+async function loadTrades(){if(isGuest){loadLocalTrades();return;}db.collection('trades').orderBy('createdAt','desc').limit(100).onSnapshot(s=>{allTrades=[];s.forEach(d=>allTrades.push({id:d.id,...d.data()}));render();});}
 function render(){let bal=0,wins=0;allTrades.forEach(t=>{bal+=Number(t.profit||0);if(Number(t.profit)>0)wins++;});
-document.getElementById('bal').innerText='$'+bal.toFixed(2);document.getElementById('plLine').innerText=bal>=0?`▲ $${Math.abs(bal).toFixed(2)} profit`:`▼ $${Math.abs(bal).toFixed(2)} loss`;document.getElementById('tc').innerText=allTrades.length+' trades';
-let wr=allTrades.length?Math.round(wins/allTrades.length*100):0;document.getElementById('wr').innerText=wr+'%';document.getElementById('wrBar').style.width=wr+'%';
-document.getElementById('recent').innerHTML=allTrades.slice(0,4).map(t=>`<div class="msg" style="display:flex;justify-content:space-between"><span><b>${t.pair}</b> ${t.dir} • Lot ${t.lot}</span><b class="${t.profit>=0?'green':'red'}">$${t.profit}</b></div>`).join('')||'No trades yet';
+document.getElementById('bal').innerText='$'+bal.toFixed(2);document.getElementById('plLine').innerText=bal>=0?`▲ $${Math.abs(bal).toFixed(2)} profit so far`:`▼ $${Math.abs(bal).toFixed(2)} loss`;
+document.getElementById('tc').innerText=allTrades.length+' trades';let wr=allTrades.length?Math.round(wins/allTrades.length*100):0;document.getElementById('wr').innerText=wr+'%';document.getElementById('wrBar').style.width=wr+'%';
+document.getElementById('recent').innerHTML=allTrades.slice(0,4).map(t=>`<div class="msg" style="display:flex;justify-content:space-between"><span><b>${t.pair}</b> ${t.dir} • Lot ${t.lot}</span><b class="${t.profit>=0?'green':'red'}">$${t.profit}</b></div>`).join('')||'No trades yet - log your first trade!';
 let start=page*PER,slice=allTrades.slice(start,start+PER);document.getElementById('hist').innerHTML=slice.map(t=>`<div class="msg" style="display:flex;justify-content:space-between"><span><b>${t.pair}</b> ${t.dir}</span><b class="${t.profit>=0?'green':'red'}">$${t.profit}</b></div>`).join('')||'No trades';document.getElementById('pgInfo').innerText='Page '+(page+1)+' of '+Math.max(1,Math.ceil(allTrades.length/PER));}
 function chgPage(d){let max=Math.ceil(allTrades.length/PER)-1;page=Math.max(0,Math.min(max,page+d));render();}
-async function addTrade(){try{await db.collection('trades').add({pair:pair.value,dir:dir.value,lot:Number(lot.value),entry:Number(entry.value),tp:Number(tp.value),sl:Number(sl.value),profit:Number(profit.value),createdAt:new Date(),uid:auth.currentUser.uid});document.getElementById('addMsg').innerText='✅ Saved';}catch(e){document.getElementById('addMsg').innerText=e.message}}
-async function loadChat(){db.collection('chat').orderBy('createdAt','desc').limit(20).onSnapshot(s=>{let h='';s.forEach(d=>{let m=d.data();h=`<div class="msg"><b>${m.email||'User'}:</b> ${m.text}</div>`+h});document.getElementById('msgs').innerHTML=h||'No messages';});}
-async function sendMsg(){if(!chatIn.value)return;await db.collection('chat').add({text:chatIn.value,email:auth.currentUser.email,createdAt:new Date()});chatIn.value='';}
-function calcRisk(){let bal=Number(rBal.value),risk=Number(rRisk.value),sl=Number(rSL.value);let amt=bal*risk/100;let lot=Math.max(0.01,amt/(sl*1)).toFixed(2);document.getElementById('riskOut').innerHTML=`<div class="grid"><div><small>Risk Amount</small><br><b>$${amt.toFixed(2)}</b></div><div><small>Recommended Lot</small><br><b class=green>${lot}</b></div><div><small>Max Loss</small><br><b class=red>$${amt.toFixed(2)}</b></div></div>`;}
-// BACKGROUND ENGINE - fetches REAL prices, analyses SMC silently, never shows boxes
+async function addTrade(){
+  let trade={pair:pair.value,dir:dir.value,lot:Number(lot.value),entry:Number(entry.value),tp:Number(tp.value),sl:Number(sl.value),profit:Number(profit.value),createdAt:new Date().toISOString()};
+  if(isGuest||!currentUser){allTrades.unshift(trade);localStorage.setItem('tfx_guest_trades',JSON.stringify(allTrades));document.getElementById('addMsg').innerText='✅ Saved on this phone (Guest). Login to sync to cloud.';render();return;}
+  try{await db.collection('trades').add({...trade,createdAt:new Date(),uid:currentUser.uid});document.getElementById('addMsg').innerText='✅ Saved to cloud';}catch(e){document.getElementById('addMsg').innerText=e.message}}
+async function loadChat(){if(isGuest){document.getElementById('msgs').innerHTML='<div class="msg">👋 Welcome Guest! Login to chat, or just enjoy signals.</div>';return;}db.collection('chat').orderBy('createdAt','desc').limit(20).onSnapshot(s=>{let h='';s.forEach(d=>{let m=d.data();h=`<div class="msg"><b>${m.email||'User'}:</b> ${m.text}</div>`+h});document.getElementById('msgs').innerHTML=h||'No messages';});}
+async function sendMsg(){if(isGuest||!currentUser){alert('Login is optional, but you need to login to send chat messages. Tap Login to Sync on Home.');showLogin();return;}if(!chatIn.value)return;await db.collection('chat').add({text:chatIn.value,email:currentUser.email,createdAt:new Date()});chatIn.value='';}
+function calcRisk(){let bal=Number(rBal.value),risk=Number(rRisk.value),sl=Number(rSL.value);let amt=bal*risk/100;let lot=Math.max(0.01,amt/(sl*1)).toFixed(2);document.getElementById('riskOut').innerHTML=`<div class="grid"><div><small>Risk</small><br><b>$${amt.toFixed(2)}</b></div><div><small>Lot Size</small><br><b class=green>${lot}</b></div><div><small>Max Loss</small><br><b class=red>$${amt.toFixed(2)}</b></div></div>`;}
 async function fetchAllLive(){
-  let pairs=['EUR/USD','GBP/USD','USD/JPY','XAU/USD','BTC/USD'];
-  for(let pair of pairs){
-    try{
-      let price=0;
-      if(pair==='BTC/USD'){let r=await fetch('https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT');price=Number((await r.json()).price);}
-      else if(pair==='XAU/USD'){let r=await fetch('https://api.binance.com/api/v3/ticker/price?symbol=PAXGUSDT');price=Number((await r.json()).price);}
-      else if(pair==='EUR/USD'){let r=await fetch('https://open.er-api.com/v6/latest/EUR');price=Number((await r.json()).rates.USD);}
-      else if(pair==='GBP/USD'){let r=await fetch('https://open.er-api.com/v6/latest/GBP');price=Number((await r.json()).rates.USD);}
-      else if(pair==='USD/JPY'){let r=await fetch('https://open.er-api.com/v6/latest/USD');price=Number((await r.json()).rates.JPY);}
-      if(!price) continue;
-      if(!priceHist[pair]) priceHist[pair]=[];
-      priceHist[pair].push(price);if(priceHist[pair].length>40) priceHist[pair].shift();
-      livePrices[pair]=price;
-    }catch(e){}
-  }
-  renderLiveBar();renderSignals();
+  let pairs=['EUR/USD','GBP/USD','USD/JPY','XAU/USD','BTC/USD'];let pair=pairs[tickCount % pairs.length];tickCount++;
+  try{
+    let price=0;
+    if(pair==='BTC/USD'){let r=await fetch('https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT');price=Number((await r.json()).price);}
+    else if(pair==='XAU/USD'){let r=await fetch('https://api.binance.com/api/v3/ticker/price?symbol=PAXGUSDT');price=Number((await r.json()).price);}
+    else if(pair==='EUR/USD'){let r=await fetch('https://open.er-api.com/v6/latest/EUR');price=Number((await r.json()).rates.USD);}
+    else if(pair==='GBP/USD'){let r=await fetch('https://open.er-api.com/v6/latest/GBP');price=Number((await r.json()).rates.USD);}
+    else if(pair==='USD/JPY'){let r=await fetch('https://open.er-api.com/v6/latest/USD');price=Number((await r.json()).rates.JPY);}
+    if(price){if(!priceHist[pair]) priceHist[pair]=[];priceHist[pair].push(price);if(priceHist[pair].length>60) priceHist[pair].shift();livePrices[pair]=price;}
+  }catch(e){}
+  renderLiveBar();renderSignals();let lt=document.getElementById('liveTime');if(lt)lt.innerText='Live • Tick '+tickCount+' • '+new Date().toLocaleTimeString()+' • 1s';
 }
-function renderLiveBar(){
-  document.getElementById('liveBar').innerHTML=Object.keys(livePrices).map(p=>`<div>${p}<br><b>${livePrices[p].toFixed(p==='XAU/USD'||p==='BTC/USD'?2:4)}</b> <span class="up">● LIVE</span></div>`).join('');
-  document.getElementById('liveTime').innerText='Live updated: '+new Date().toLocaleTimeString();
-}
+function renderLiveBar(){document.getElementById('liveBar').innerHTML=Object.keys(livePrices).map(p=>`<div class="liveCard">${p}<br><b>${livePrices[p].toFixed(p==='XAU/USD'||p==='BTC/USD'?2:4)}</b> <span class="up">● LIVE</span></div>`).join('')||'<div class="liveCard">Connecting...</div>';}
 function renderSignals(){
-  // SMC in background: demand = low of history, supply = high of history, position = where price is now
   let html='';let top='';
   Object.keys(livePrices).forEach(pair=>{
-    let hist=priceHist[pair]||[livePrices[pair]];let cur=livePrices[pair];
-    let lo=Math.min(...hist),hi=Math.max(...hist),range=(hi-lo)||cur*0.001;
-    let dD=Math.abs(cur-lo)/range, dS=Math.abs(cur-hi)/range;
-    let type='WAIT',conf=62,entry=cur,sl=cur,tp=cur,cls='bWait',label='WAIT';
+    let hist=priceHist[pair]||[livePrices[pair]];let cur=livePrices[pair];let lo=Math.min(...hist),hi=Math.max(...hist),range=(hi-lo)||cur*0.001;
+    let dD=Math.abs(cur-lo)/range,dS=Math.abs(cur-hi)/range;let type='WAIT',conf=62,entry=cur,sl=cur,tp=cur,cls='bWait',label='WAIT';
     if(hist.length>=8 && dD<0.25){type='BUY';conf=78+Math.round((0.25-dD)*40);sl=lo-range*0.1;tp=hi;cls='bBuy';label='BUY';}
     else if(hist.length>=8 && dS<0.25){type='SELL';conf=78+Math.round((0.25-dS)*40);sl=hi+range*0.1;tp=lo;cls='bSell';label='SELL';}
-    else {conf=58+Math.round(Math.random()*8);sl=cur-range*0.2;tp=cur+range*0.2;}
-    let dec=(pair==='XAU/USD'||pair==='BTC/USD')?2:4;
-    let card=`<div class="card sig"><div class="sigHead"><b>${pair}</b><span class="badge ${cls}">${label} • ${conf}%</span></div>
-    <div class="grid"><div><small>Entry</small><br><b>${entry.toFixed(dec)}</b></div><div><small>Stop Loss</small><br><b class=red>${sl.toFixed(dec)}</b></div><div><small>Take Profit</small><br><b class=green>${tp.toFixed(dec)}</b></div></div>
-    <div class="bar"><i style="width:${conf}%"></i></div><div class="small">${type==='WAIT'?'Price in middle - wait for better zone. Engine still analysing.':'High-probability structure setup. Risk 1-2% only.'} • Live price ${cur.toFixed(dec)}</div></div>`;
-    html+=card; if(!top && type!=='WAIT') top=card;
+    else{conf=58+Math.round(Math.random()*8);sl=cur-range*0.2;tp=cur+range*0.2;}
+    let dec=(pair==='XAU/USD'||pair==='BTC/USD')?2:4;let emoji=type==='BUY'?'🟢':type==='SELL'?'🔴':'🟡';
+    let card=`<div class="card"><div class="sigHead"><b>${emoji} ${pair}</b><span class="badge ${cls}">${label} • ${conf}%</span></div><div class="grid"><div><small>Entry</small><br><b>${entry.toFixed(dec)}</b></div><div><small>Stop Loss</small><br><b class=red>${sl.toFixed(dec)}</b></div><div><small>Take Profit</small><br><b class=green>${tp.toFixed(dec)}</b></div></div><div class="bar"><i style="width:${conf}%"></i></div><div class="small">${type==='WAIT'?'Price in middle - wait for better zone.':'High-probability setup • Risk 1-2% only'} • Live ${cur.toFixed(dec)}</div></div>`;
+    html+=card;if(!top && type!=='WAIT') top=card;
   });
   document.getElementById('allSignals').innerHTML=html||'Connecting...';
-  document.getElementById('topSignal').innerHTML=top||'<div class="small">No strong setup right now - engine is scanning. Check Signals tab in a few minutes. Best setups appear at London / New York open.</div>';
+  document.getElementById('topSignal').innerHTML=top||'<div class="small">No strong setup right now - engine scanning.</div>';
 }
 </script></body></html>
